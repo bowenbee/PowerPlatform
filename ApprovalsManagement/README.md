@@ -37,19 +37,23 @@ After import, update the following environment variables:
 
 | Variable | Description |
 |---|---|
-| `Admin Email` | Email address to receive the scheduled approval summary report |
+| `Approvals - Admin Email` | Email address to receive the scheduled approval summary report |
 
 ### 3. Configure Connections
 Ensure the following connections are authorized:
-- **Dataverse** — for reading and writing approval records
+- **Dataverse** — for reading and writing approval records 
+- **Approvals** — for sending the approvals in PowerAutomate
 - **Office 365 Outlook** — for sending reminder and report emails
-- **Office 365 Users** — for resolving user display names and emails
+- **Office 365 Users** — for resolving user display names and emails in the Canvas App
 
 ### 4. Enable Cloud Flows
 After import, flows may be disabled by default:
 - Go to **Solutions** > open the solution > **Cloud Flows**
 - Turn on each flow
 
-### 5. Share the Canvas App
-- Go to **Apps** in Power Apps
-- Select the app
+| Name | Description |
+|---|---|
+| Approvals - Get Pending Approvals & Email Summary to Admin | Gets pending approvals for the past x days and emails a report to the administrator. |
+| Approvals - Create an Approval Test | This flow triggers from the Approvals PowerApp to create an approval request for testing purposes. |
+| Approvals - Fetch Pending Approval Requests | Queries the Approval Requests Dataverse table to get the pending approvals for the past x number of days. |
+| Approvals - Remind Approver of Pending Approval | Fetches the approval request and emails the pending approver a reminder to approve, along with a deep link to the approval in the Power Automate Approvals Center. |
