@@ -51,9 +51,9 @@ After import, flows may be disabled by default:
 - Go to **Solutions** > open the solution > **Cloud Flows**
 - Turn on each flow
 
-| Name | Description |
+| Flow Name | Description |
 |---|---|
-| Approvals - Get Pending Approvals & Email Summary to Admin | Gets pending approvals for the past x days and emails a report to the administrator. |
+| Approvals - Get Pending Approvals & Email Summary to Admin | Gets pending approvals for the past 30 days and emails a report to the administrator. |
 | Approvals - Create an Approval Test | This flow triggers from the Approvals PowerApp to create an approval request for testing purposes. |
 | Approvals - Fetch Pending Approval Requests | Queries the Approval Requests Dataverse table to get the pending approvals for the past x number of days. |
 | Approvals - Remind Approver of Pending Approval | Fetches the approval request and emails the pending approver a reminder to approve, along with a deep link to the approval in the Power Automate Approvals Center. |
