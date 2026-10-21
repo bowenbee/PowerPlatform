@@ -241,7 +241,7 @@
                                     PaddingLeft: =5
                                     PaddingRight: =5
                                     PaddingTop: =0
-                                    Text: =ThisItem.StartDate
+                                    Text: =ThisItem.EndDate
                                     VerticalAlign: =VerticalAlign.Middle
                               - btn_Row_Edit:
                                   Control: Button@0.0.45

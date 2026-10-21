@@ -11,7 +11,11 @@ Screens:
             Fill: =RGBA(245, 245, 245, 1)
             Height: =Parent.Height
             LayoutDirection: =LayoutDirection.Vertical
-            LayoutGap: =2
+            LayoutGap: =5
+            PaddingBottom: =Self.LayoutGap
+            PaddingLeft: =Self.LayoutGap
+            PaddingRight: =Self.LayoutGap
+            PaddingTop: =Self.LayoutGap
             RadiusBottomLeft: =0
             RadiusBottomRight: =0
             RadiusTopLeft: =0
@@ -26,39 +30,39 @@ Screens:
                   FillPortions: =0
                   Height: =48
                   LayoutDirection: =LayoutDirection.Vertical
-                  RadiusBottomLeft: =0
-                  RadiusBottomRight: =0
-                  RadiusTopLeft: =0
-                  RadiusTopRight: =0
+                  LayoutGap: =Parent.LayoutGap
+                  PaddingBottom: =Parent.LayoutGap
+                  PaddingLeft: =Parent.LayoutGap
+                  PaddingRight: =Parent.LayoutGap
+                  PaddingTop: =Parent.LayoutGap
             - con_ParentMain:
                 Control: GroupContainer@1.3.0
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
-                  Fill: =Color.White
+                  Fill: =Color.Transparent
                   LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =con_Screen.LayoutGap *2
                   LayoutMinHeight: =0
-                  RadiusBottomLeft: =0
-                  RadiusBottomRight: =0
-                  RadiusTopLeft: =0
-                  RadiusTopRight: =0
+                  PaddingBottom: =Self.LayoutGap/2
+                  PaddingLeft: =Self.LayoutGap/2
+                  PaddingRight: =Self.LayoutGap/2
+                  PaddingTop: =Self.LayoutGap/2
                 Children:
                   - con_SideBar:
                       Control: GroupContainer@1.3.0
                       Variant: AutoLayout
                       Properties:
+                        Fill: =Color.White
                         FillPortions: =0
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutMinWidth: =0
-                        RadiusBottomLeft: =0
-                        RadiusBottomRight: =0
-                        RadiusTopLeft: =0
-                        RadiusTopRight: =0
                         Width: =260
                   - con_Main:
                       Control: GroupContainer@1.3.0
                       Variant: AutoLayout
                       Properties:
+                        Fill: =Color.White
                         LayoutDirection: =LayoutDirection.Horizontal
                         LayoutJustifyContent: =LayoutJustifyContent.Center
                         LayoutOverflowY: =LayoutOverflow.Scroll
