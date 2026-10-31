@@ -22,3 +22,9 @@ Controls whether the SVG icon is displayed.
 
 **Message Text**  
 Defaults to the message text from the *Items* table, unless customized by the user.
+
+## Copy-Paste YAML
+
+Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+
+- [Message Banner](../component-library/yaml/cmp_MessageBanner.pa.yaml)

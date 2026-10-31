@@ -27,3 +27,9 @@ The outputs of the component generate a Table of dates within the Week of range 
 
 - **Week Start Day**  
   Specifies the starting day of the week (default: Monday).
+
+## Copy-Paste YAML
+
+Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+
+- [Year, Month, Week Picker](../component-library/yaml/cmp_Date_Year_Month_WeekOf.pa.yaml)

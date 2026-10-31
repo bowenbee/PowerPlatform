@@ -34,3 +34,9 @@ The table below explains the various input properties you can customize in the c
 3. Within your Component Library or Canvas App go to Components > Import Components 
 4. Choose the Upload File option and upload the .msapp file
 5. Enjoy!
+
+## Copy-Paste YAML
+
+Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+
+- [Alphabet Picker](../component-library/yaml/cmp_AlphaGalleryVertical_v2.pa.yaml)

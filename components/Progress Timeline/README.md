@@ -104,3 +104,10 @@ Set(
     )
 )
 ```
+
+## Copy-Paste YAML
+
+Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+
+- [Horizontal Progress Timeline](../component-library/yaml/cmp_HorizontalProgressTimeline_Modern.pa.yaml)
+- [Vertical Progress Timeline](../component-library/yaml/cmp_VerticalProgressTimeline_Modern.pa.yaml)

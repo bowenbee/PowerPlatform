@@ -27,3 +27,9 @@ The table below explains the customizable input properties available in the comp
 3. Update the KPI Items property with data that matches the default schema  
 
 ![Image1](assets/kpicards_mobile.png)
+
+## Copy-Paste YAML
+
+Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+
+- [KPI Cards](../component-library/yaml/cmp_KPI_Gallery_Cards.pa.yaml)
