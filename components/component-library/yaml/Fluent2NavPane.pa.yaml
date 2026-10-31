@@ -1,0 +1,116 @@
+ComponentDefinitions:
+  Fluent2NavPane:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      NavItems:
+        PropertyKind: Input
+        DisplayName: NavItems
+        Description: A custom property
+        DataType: Table
+        Default: |-
+          =Table(
+              {
+                  ItemKey: "button1",
+                  ItemDisplayName: "Button1",
+                  ItemIconName: "Home",
+                  ItemAppearance: "Transparent",
+                  ItemIconStyle: "Filled",
+                  ItemTooltip: "Button1 Tooltip",
+                  ItemScreen: App.ActiveScreen
+              },
+              {
+                  ItemKey: "button2",
+                  ItemDisplayName: "Button2",
+                  ItemIconName: "Person",
+                  ItemAppearance: "Transparent",
+                  ItemIconStyle: "Filled",
+                  ItemTooltip: "Button2 Tooltip",
+                  ItemScreen: App.ActiveScreen
+              },
+              {
+                  ItemKey: "button3",
+                  ItemDisplayName: "Button3",
+                  ItemIconName: "AppsList",
+                  ItemAppearance: "Transparent",
+                  ItemIconStyle: "Filled",
+                  ItemTooltip: "Button3 Tooltip",
+                  ItemScreen: App.ActiveScreen
+              }
+          )
+    Properties:
+      Height: =App.Height
+      Width: =58
+    Children:
+      - con_Component:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - galNavPane:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  DelayItemLoading: =false
+                  Items: =Fluent2NavPane.NavItems
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  LoadingSpinner: =LoadingSpinner.None
+                  TemplatePadding: =0
+                  TemplateSize: =44
+                Children:
+                  - con_Component_Rows:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =Parent.TemplateHeight
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =Parent.TemplateWidth
+                      Children:
+                        - Container3_1:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =If(ThisItem.ItemKey = varSelectedNavigationItem.ItemKey,App.Theme.Colors.Primary,Color.Transparent)
+                              FillPortions: =0
+                              Height: =200
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =2
+                        - Toolbar2:
+                            Control: Toolbar
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              Alignment: ='Toolbar.Alignment'.Horizontal
+                              FillPortions: =1
+                              FontSize: =24
+                              Height: =35
+                              Items: =ThisItem
+                              Layout: ='Toolbar.Layout'.IconOnly
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              OnSelect: =Set(varSelectedNavigationItem,ThisItem);  Navigate(ThisItem.ItemScreen)
+                              Padding: ='Toolbar.Padding'.Small

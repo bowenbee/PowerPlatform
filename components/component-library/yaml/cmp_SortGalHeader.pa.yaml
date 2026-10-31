@@ -1,0 +1,195 @@
+ComponentDefinitions:
+  cmp_SortGalHeader:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      DefaultItem:
+        PropertyKind: Input
+        DisplayName: Default Item
+        Description: A custom property
+        DataType: Record
+        Default: =Last(cmp_SortGalHeader.Items)
+      DefaultOrder:
+        PropertyKind: Input
+        DisplayName: Default Order
+        Description: A custom property
+        DataType: Text
+        Default: =SortOrder.Ascending
+      DividerColor:
+        PropertyKind: Input
+        DisplayName: Divider Color
+        Description: A custom property
+        DataType: Color
+        Default: =App.Theme.Colors.Primary
+      FontColor:
+        PropertyKind: Input
+        DisplayName: Font Color
+        Description: A custom property
+        DataType: Color
+        Default: =ColorFade(cmp_SortGalHeader.FontHoverColor,-40%)
+      FontHoverColor:
+        PropertyKind: Input
+        DisplayName: Font Hover Color
+        Description: A custom property
+        DataType: Color
+        Default: =App.Theme.Colors.Primary
+      FontSize:
+        PropertyKind: Input
+        DisplayName: Font Size
+        Description: A custom property
+        DataType: Number
+        Default: =16
+      Items:
+        PropertyKind: Input
+        DisplayName: Items
+        Description: A custom property
+        DataType: Table
+        Default: |-
+          =Table(
+              {
+                  Order: 1,
+                  Label: "App Created Date",
+                  InternalCol: "CreatedDate"
+              },
+              {
+                  Order: 2,
+                  Label: "App Modified Date",
+                  InternalCol: "LastModifedDate"
+              },
+              {
+                  Order: 3,
+                  Label: "Environment",
+                  InternalCol: "EnvironmentName"
+              },
+              {
+                  Order: 4,
+                  Label: "Title",
+                  InternalCol: "Title"
+              },
+              {
+                  Order: 5,
+                  Label: "Owner",
+                  InternalCol: "Owner"
+              }
+          )
+      OnSelect:
+        PropertyKind: Event
+        DisplayName: OnSelect
+        Description: A custom property
+        ReturnType: None
+        Default: =//Notify($"{cmp_SortGalHeader.SelectedItem.Label} selected.",NotificationType.Success)
+      Reset:
+        PropertyKind: Action
+        DisplayName: Reset
+        Description: A custom property
+        ReturnType: None
+      SelectedItem:
+        PropertyKind: Output
+        DisplayName: Selected Item
+        Description: A custom property
+        DataType: Record
+      SortOrder:
+        PropertyKind: Output
+        DisplayName: Sort Order
+        Description: A custom property
+        DataType: Text
+    Properties:
+      Height: =40
+      Reset: =Set(vSortColumn,Blank());Set(vSortDirection,Blank())
+      SelectedItem: |-
+        =If(
+            IsBlank(vSortColumn),
+            Coalesce(
+                cmp_SortGalHeader.DefaultItem,
+                First(galHeader.AllItems)
+            ),
+            vSortColumn
+        )
+      SortOrder: |-
+        =If(
+            IsBlank(vSortDirection),
+            cmp_SortGalHeader.DefaultOrder,
+            vSortDirection
+        )
+      Width: =1136
+    Children:
+      - Rectangle5:
+          Control: Rectangle
+          Properties:
+            BorderColor: =Self.Fill
+            DisplayMode: =DisplayMode.View
+            Fill: =ColorFade(cmp_SortGalHeader.DividerColor, 70%)
+            Height: =1
+            TabIndex: =0
+            Width: =Parent.Width -20
+            X: =(Parent.Width-Self.Width)/2
+            Y: =cmp_SortGalHeader.Height-5
+      - galHeader:
+          Control: Gallery
+          Variant: Horizontal
+          Properties:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            Default: =//cmp_SortGalHeader.DefaultItem
+            DelayItemLoading: =false
+            Height: =Parent.Height
+            Items: =cmp_SortGalHeader.Items
+            TemplateSize: =Parent.Width / CountRows(Parent.Items) -10
+            Transition: =Transition.Pop
+            Width: =Parent.Width
+          Children:
+            - btn_Header_Select:
+                Control: Button
+                Properties:
+                  AccessibleLabel: =ThisItem.Label & " header sorting button"
+                  Align: =Align.Center
+                  Appearance: ='ButtonCanvas.Appearance'.Transparent
+                  BasePaletteColor: =cmp_SortGalHeader.FontHoverColor
+                  FontColor: =If(ThisItem.InternalCol = cmp_SortGalHeader.SelectedItem.InternalCol, cmp_SortGalHeader.FontColor, ColorFade(cmp_SortGalHeader.FontColor, 20%))
+                  FontSize: =cmp_SortGalHeader.FontSize
+                  FontWeight: =If(ThisItem.InternalCol = cmp_SortGalHeader.SelectedItem.InternalCol,FontWeight.Semibold,FontWeight.Normal)
+                  Height: =galHeader.TemplateHeight-10
+                  Icon: |-
+                    =If(
+                        ThisItem.InternalCol = cmp_SortGalHeader.SelectedItem.InternalCol,
+                        If(
+                            cmp_SortGalHeader.SortOrder = SortOrder.Ascending,
+                            "ArrowUp",
+                            "ArrowDown"
+                        ),
+                        "ArrowSort"
+                    )
+                  IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                  OnSelect: |
+                    =Set(
+                        vSortDirection,
+                        If(
+                            ThisItem.InternalCol = cmp_SortGalHeader.SelectedItem.InternalCol,
+                            If(
+                                cmp_SortGalHeader.SortOrder = SortOrder.Ascending,
+                                SortOrder.Descending,
+                                SortOrder.Ascending
+                            ),
+                            SortOrder.Ascending
+                        )
+                    );
+                    Set(
+                        vSortColumn,
+                        ThisItem
+                    );
+                    cmp_SortGalHeader.OnSelect();
+                  PaddingBottom: =0
+                  PaddingTop: =0
+                  Text: =ThisItem.Label
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =galHeader.TemplateWidth
+                  Y: =2
+            - lbl_Header_ActiveBar:
+                Control: Label
+                Properties:
+                  Fill: =cmp_SortGalHeader.FontHoverColor
+                  Height: =3
+                  Text: =""
+                  Visible: =ThisItem.InternalCol = cmp_SortGalHeader.SelectedItem.InternalCol
+                  Width: =galHeader.TemplateWidth - 24
+                  X: =12
+                  Y: =galHeader.TemplateHeight - 8

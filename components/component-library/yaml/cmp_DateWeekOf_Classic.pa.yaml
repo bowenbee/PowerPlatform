@@ -1,0 +1,374 @@
+ComponentDefinitions:
+  cmp_DateWeekOf_Classic:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      DateFormat:
+        PropertyKind: Input
+        DisplayName: Date Format
+        Description: A custom property
+        DataType: Text
+        Default: ="m/dd/yyyy"
+      DateOutput:
+        PropertyKind: Output
+        DisplayName: DateOutput
+        Description: A custom property
+        DataType: Record
+      DateTable:
+        PropertyKind: Input
+        DisplayName: DateTable
+        Description: A custom property
+        DataType: Table
+        Default: |-
+          =With(
+              {
+                  yearStart: Date(
+                      Year(Self.DefaultWeekOf),
+                      1,
+                      1
+                  )
+              },
+              With(
+                  {
+                      yearAnchor: DateAdd(
+                          yearStart,
+                          -(Weekday(
+                              yearStart,
+                              cmp_DateWeekOf_Classic.WeekStart
+                          ) - 1),
+                          TimeUnit.Days
+                      )
+                  },
+                  ForAll(
+                      Sequence(53),
+                      With(
+                          {
+                              wkStart: DateAdd(
+                                  yearAnchor,
+                                  (Value - 1) * 7,
+                                  TimeUnit.Days
+                              ),
+                              wkEnd: DateAdd(
+                                  yearAnchor,
+                                  (Value * 7) - 1,
+                                  TimeUnit.Days
+                              )
+                          },
+                          {
+                              ID: Value,
+                              Year: Year(wkStart),
+                              WeekStart: wkStart,
+                              WeekEnd: wkEnd,
+                              ISOWeekNum: ISOWeekNum(wkStart),
+                              MonthNum: Value(
+                                  Text(
+                                      wkStart,
+                                      "m"
+                                  )
+                              ),
+                              Title: Text(
+                                  wkStart,
+                                  Coalesce(
+                                      cmp_DateWeekOf_Classic.DateFormat,
+                                      "m/dd/yyyy"
+                                  )
+                              ) & " - " & Text(
+                                  wkEnd,
+                                  Coalesce(
+                                      cmp_DateWeekOf_Classic.DateFormat,
+                                      "m/dd/yyyy"
+                                  )
+                              )
+                          }
+                      )
+                  )
+              )
+          )
+      DefaultWeekOf:
+        PropertyKind: Input
+        DisplayName: DefaultWeekOf
+        Description: A custom property
+        DataType: DateAndTime
+        Default: |-
+          =With(
+              {
+                  StartDateOfWeek: DateAdd(
+                      Today(),
+                      -1 * (Weekday(
+                          Today(),
+                         cmp_DateWeekOf_Classic.WeekStart
+                      ) - 1),
+                      TimeUnit.Days
+                  ),
+                  SafeCounter: Round(
+                      cmp_DateWeekOf_Classic.WeekCounter / 7,
+                      0
+                  ) * 7
+              },
+              DateAdd(
+                  StartDateOfWeek,
+                  SafeCounter,
+                  TimeUnit.Days
+              )
+          )
+      DropdownOnChange:
+        PropertyKind: Event
+        DisplayName: DropdownOnChange
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      NextOnSelect:
+        PropertyKind: Event
+        DisplayName: NextOnSelect
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      PreviousOnSelect:
+        PropertyKind: Event
+        DisplayName: PreviousOnSelect
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      ResetOnSelect:
+        PropertyKind: Event
+        DisplayName: ResetOnSelect
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      Theme:
+        PropertyKind: Input
+        DisplayName: Theme
+        Description: A custom property
+        DataType: Record
+        Default: |-
+          ={
+              Font: App.Theme.Font,
+              Size: 12,
+              Colors: {
+                  PrimaryColor: App.Theme.Colors.Primary,
+                  DropdownBorderColor: ColorValue("#A6A6A6"),
+                  DropdownHoverColor: ColorValue("#333333"),
+                  FontColor: ColorValue("#333333")
+              }
+          }
+      WeekCounter:
+        PropertyKind: Input
+        DisplayName: WeekCounter
+        Description: A custom property
+        RaiseOnReset: true
+        DataType: Number
+        Default: =0
+      WeekStart:
+        PropertyKind: Input
+        DisplayName: WeekStart
+        Description: A custom property
+        DataType: Number
+        Default: =StartOfWeek.Monday
+    Properties:
+      DateOutput: =drp_WeekOf_Select_1.Selected
+      Height: =90
+      OnReset: =Reset(drp_WeekOf_Select_1)
+      Width: =320
+    Children:
+      - grp_WeekOf_Container_1:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            PaddingBottom: =2
+            PaddingLeft: =2
+            PaddingRight: =2
+            PaddingTop: =2
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+            X: =Min(0)
+            Y: =Min(0)
+          Children:
+            - grp_WeekOf_SelHeader_1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =30
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =2
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =2
+                  PaddingBottom: =2
+                  PaddingLeft: =2
+                  PaddingRight: =2
+                  PaddingTop: =2
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - lbl_WeekOf_Header_1:
+                      Control: Label
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =cmp_DateWeekOf_Classic.Theme.Colors.FontColor
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        FillPortions: =1
+                        FocusedBorderThickness: =4
+                        Font: =cmp_DateWeekOf_Classic.Theme.Font
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Size: =cmp_DateWeekOf_Classic.Theme.Size
+                        Text: ="Week of"
+                        Width: =0
+                  - btn_WeekOf_Clear_1:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Right
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =cmp_DateWeekOf_Classic.Theme.Colors.PrimaryColor
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        Fill: =Color.Transparent
+                        FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                        FocusedBorderThickness: =2
+                        Font: =cmp_DateWeekOf_Classic.Theme.Font
+                        FontWeight: =FontWeight.Normal
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =App.Theme.Colors.Primary
+                        HoverFill: =Color.Transparent
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        OnSelect: =cmp_DateWeekOf_Classic.ResetOnSelect();
+                        PressedBorderColor: =ColorFade(RGBA(105, 121, 126, 1), -50%)
+                        PressedColor: =ColorFade(Self.HoverColor,-20%)
+                        PressedFill: =Color.Transparent
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =cmp_DateWeekOf_Classic.Theme.Size
+                        Text: ="Reset"
+                        Width: =100
+            - grp_WeekOf_SelFooter_1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =2
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =2
+                  PaddingBottom: =2
+                  PaddingLeft: =2
+                  PaddingRight: =2
+                  PaddingTop: =2
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                Children:
+                  - ico_WeekOf_Back_1:
+                      Control: Classic/Icon
+                      Properties:
+                        AccessibleLabel: ="Previous week"
+                        BorderColor: =RGBA(166, 166, 166, 1)
+                        Color: =cmp_DateWeekOf_Classic.Theme.Colors.PrimaryColor
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(220, 220, 220, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =32
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =ColorFade(RGBA(105, 121, 126, 1), -30%)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.ChevronLeft
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        OnSelect: =cmp_DateWeekOf_Classic.PreviousOnSelect();
+                        PaddingBottom: =5
+                        PaddingLeft: =5
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =ColorFade(RGBA(105, 121, 126, 1), -30%)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        TabIndex: =0
+                        Tooltip: ="Previous week"
+                        Width: =Self.Height
+                  - drp_WeekOf_Select_1:
+                      Control: Classic/DropDown
+                      Properties:
+                        AccessibleLabel: ="Week"
+                        BorderColor: =cmp_DateWeekOf_Classic.Theme.Colors.DropdownBorderColor
+                        BorderThickness: =1
+                        ChevronBackground: =RGBA(255, 255, 255, 1)
+                        ChevronDisabledBackground: =RGBA(244, 244, 244, 1)
+                        ChevronDisabledFill: =RGBA(166, 166, 166, 1)
+                        ChevronFill: =RGBA(33, 33, 33, 1)
+                        ChevronHoverBackground: =RGBA(212, 212, 212, 1)
+                        ChevronHoverFill: =RGBA(33, 33, 33, 1)
+                        Color: =cmp_DateWeekOf_Classic.Theme.Colors.FontColor
+                        Default: |-
+                          =LookUp(
+                              cmp_DateWeekOf_Classic.DateTable,
+                              WeekStart = cmp_DateWeekOf_Classic.DefaultWeekOf
+                          ).Title
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        FillPortions: =1
+                        Font: =cmp_DateWeekOf_Classic.Theme.Font
+                        Height: =32
+                        HoverBorderColor: =ColorFade(RGBA(105, 121, 126, 1), -30%)
+                        HoverColor: =cmp_DateWeekOf_Classic.Theme.Colors.DropdownHoverColor
+                        HoverFill: =RGBA(212, 212, 212, 1)
+                        Items: =cmp_DateWeekOf_Classic.DateTable
+                        Items.Value: =Title
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        OnChange: =cmp_DateWeekOf_Classic.DropdownOnChange();
+                        PaddingBottom: =5
+                        PaddingLeft: =12
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        PressedBorderColor: =ColorFade(cmp_DateWeekOf_Classic.Theme.Colors.DropdownHoverColor, -30%)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =ColorFade(cmp_DateWeekOf_Classic.Theme.Colors.DropdownHoverColor, -40%)
+                        SelectionColor: =RGBA(255, 255, 255, 1)
+                        SelectionFill: =RGBA(105, 121, 126, 1)
+                        Size: =cmp_DateWeekOf_Classic.Theme.Size
+                        Width: =Parent.Width * .90
+                  - ico_WeekOf_Next_1:
+                      Control: Classic/Icon
+                      Properties:
+                        AccessibleLabel: ="Next week"
+                        BorderColor: =RGBA(166, 166, 166, 1)
+                        Color: =cmp_DateWeekOf_Classic.Theme.Colors.PrimaryColor
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        Height: =32
+                        Icon: =Icon.ChevronRight
+                        OnSelect: =cmp_DateWeekOf_Classic.NextOnSelect();
+                        PaddingBottom: =5
+                        PaddingLeft: =5
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        TabIndex: =0
+                        Tooltip: ="Next week"
+                        Width: =Self.Height

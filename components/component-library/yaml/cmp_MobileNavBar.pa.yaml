@@ -1,0 +1,200 @@
+ComponentDefinitions:
+  cmp_MobileNavBar:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      ActiveColor:
+        PropertyKind: Input
+        DisplayName: Active Color
+        Description: Color of the selected icon and its indicator
+        DataType: Color
+        Default: =RGBA(127, 133, 245, 1)
+      BarColor:
+        PropertyKind: Input
+        DisplayName: Bar Color
+        Description: Background color of the floating bar
+        DataType: Color
+        Default: =Color.White
+      DefaultSelectedID:
+        PropertyKind: Input
+        DisplayName: Default Selected ID
+        Description: ID of the item selected on load and after a reset
+        RaiseOnReset: true
+        DataType: Number
+        Default: =1
+      IconColor:
+        PropertyKind: Input
+        DisplayName: Icon Color
+        Description: Color of the unselected icons
+        DataType: Color
+        Default: =RGBA(47, 47, 74, 1)
+      IconSize:
+        PropertyKind: Input
+        DisplayName: Icon Size
+        Description: Size of each icon in pixels
+        DataType: Number
+        Default: =28
+      NavItems:
+        PropertyKind: Input
+        DisplayName: Nav Items
+        Description: Items to show. IconSvg is the inner SVG markup (paths) drawn in a 24 x 24 viewbox
+        DataType: Table
+        Default: |-
+          =Table(
+              {
+                  ID: 1,
+                  Title: "Home",
+                  IconSvg: "<path d='M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z' /><path d='m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z' />"
+              },
+              {
+                  ID: 2,
+                  Title: "Task",
+                  IconSvg: "<path d='M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z' />"
+              },
+              {
+                  ID: 3,
+                  Title: "New",
+                  IconSvg: "<path fill-rule='evenodd' d='M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 9a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25V15a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25V9Z' clip-rule='evenodd' />"
+              },
+              {
+                  ID: 4,
+                  Title: "Profile",
+                  IconSvg: "<path fill-rule='evenodd' d='M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z' clip-rule='evenodd' />"
+              }
+          )
+      OnItemSelect:
+        PropertyKind: Event
+        DisplayName: On Item Select
+        Description: Runs when an item is tapped. Read SelectedItem to see which one
+        ReturnType: None
+        Default: =false
+      SelectedItem:
+        PropertyKind: Output
+        DisplayName: Selected Item
+        Description: The currently selected nav item
+        DataType: Record
+    Properties:
+      Height: =88
+      OnReset: =Set(varNavSelectedID, cmp_MobileNavBar.DefaultSelectedID)
+      SelectedItem: =LookUp(cmp_MobileNavBar.NavItems, ID = Coalesce(varNavSelectedID, cmp_MobileNavBar.DefaultSelectedID))
+      Width: =360
+    Children:
+      - con_MNav_Root:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - con_MNav_Bar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.Regular
+                  Fill: =cmp_MobileNavBar.BarColor
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  RadiusBottomLeft: =Self.Height / 2
+                  RadiusBottomRight: =Self.Height / 2
+                  RadiusTopLeft: =Self.Height / 2
+                  RadiusTopRight: =Self.Height / 2
+                Children:
+                  - galMNav:
+                      Control: Gallery
+                      Variant: Horizontal
+                      Properties:
+                        AccessibleLabel: ="Navigation"
+                        DelayItemLoading: =false
+                        Items: =cmp_MobileNavBar.NavItems
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        LoadingSpinner: =LoadingSpinner.None
+                        ShowScrollbar: =false
+                        TabIndex: =0
+                        TemplatePadding: =0
+                        TemplateSize: =Self.Width / Max(Self.AllItemsCount, 1)
+                      Children:
+                        - imgMNav_Icon:
+                            Control: Image
+                            Properties:
+                              AccessibleLabel: =ThisItem.Title
+                              Height: =cmp_MobileNavBar.IconSize
+                              Image: |-
+                                =With(
+                                    {
+                                        Hex: Substitute(
+                                            JSON(
+                                                If(
+                                                    ThisItem.ID = Coalesce(varNavSelectedID, cmp_MobileNavBar.DefaultSelectedID),
+                                                    cmp_MobileNavBar.ActiveColor,
+                                                    cmp_MobileNavBar.IconColor
+                                                )
+                                            ),
+                                            """",
+                                            ""
+                                        )
+                                    },
+                                    "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" & Hex & "'>" & ThisItem.IconSvg & "</svg>")
+                                )
+                              Width: =cmp_MobileNavBar.IconSize
+                              X: =(Parent.TemplateWidth - Self.Width) / 2
+                              Y: =(Parent.TemplateHeight - Self.Height) / 2 - 4
+                        - imgMNav_Indicator:
+                            Control: Image
+                            Properties:
+                              AccessibleLabel: ="Selected"
+                              Height: =6
+                              Image: |-
+                                =With(
+                                    {Hex: Substitute(JSON(cmp_MobileNavBar.ActiveColor), """", "")},
+                                    "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'><rect width='24' height='6' rx='3' fill='" & Hex & "'/></svg>")
+                                )
+                              Visible: =ThisItem.ID = Coalesce(varNavSelectedID, cmp_MobileNavBar.DefaultSelectedID)
+                              Width: =24
+                              X: =(Parent.TemplateWidth - Self.Width) / 2
+                              Y: =imgMNav_Icon.Y + imgMNav_Icon.Height + 4
+                        - btnMNav_Select:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderColor: =cmp_MobileNavBar.ActiveColor
+                              FocusedBorderThickness: =2
+                              Height: =Parent.TemplateHeight
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(0, 0, 0, 0.05)
+                              OnSelect: |-
+                                =Set(varNavSelectedID, ThisItem.ID);
+                                cmp_MobileNavBar.OnItemSelect()
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(0, 0, 0, 0.1)
+                              RadiusBottomLeft: =Self.Height / 2
+                              RadiusBottomRight: =Self.Height / 2
+                              RadiusTopLeft: =Self.Height / 2
+                              RadiusTopRight: =Self.Height / 2
+                              Text: =ThisItem.Title
+                              Tooltip: =ThisItem.Title
+                              Width: =Parent.TemplateWidth

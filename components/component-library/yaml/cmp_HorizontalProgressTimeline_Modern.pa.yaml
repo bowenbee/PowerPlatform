@@ -1,0 +1,289 @@
+ComponentDefinitions:
+  cmp_HorizontalProgressTimeline_Modern:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      ActiveStage:
+        PropertyKind: Input
+        DisplayName: Active Stage
+        Description: A custom property
+        DataType: Record
+        Default: =LookUp(Self.TableData,Stage = 3)
+      ActiveStepImage:
+        PropertyKind: Input
+        DisplayName: Active Step Image
+        Description: A custom property
+        DataType: Image
+        Default: |
+          ="data:image/svg+xml;utf8," &
+          EncodeUrl(
+              Substitute(
+                  "<svg xmlns='http://www.w3.org/2000/svg' width='40px' height='40px' viewBox='0 0 20 20'>
+                      <!-- White background -->
+                      <rect width='20' height='20' fill='white' />
+
+                      <!-- Outer circle -->
+                      <circle cx='10' cy='10' r='8' fill='none' stroke='primaryColor' stroke-width='1'/>
+
+                      <!-- Inner filled circle -->
+                      <circle cx='10' cy='10' r='3' fill='primaryColor' />
+                  </svg>",
+                  "primaryColor",
+                  cmp_HorizontalProgressTimeline_Modern.ColorTheme.Primary
+              )
+          )
+      ColorTheme:
+        PropertyKind: Input
+        DisplayName: ColorTheme
+        Description: A custom property
+        DataType: Record
+        Default: |-
+          ={
+              Primary: "#115EA3",
+              Gray: "#444444"
+          }
+      CompleteImage:
+        PropertyKind: Input
+        DisplayName: Complete Image
+        Description: A custom property
+        DataType: Image
+        Default: |-
+          ="data:image/svg+xml;utf8," & EncodeUrl(
+              Substitute(
+                  "<svg xmlns='http://www.w3.org/2000/svg' width='40px' height='40px' viewBox='0 0 20 20'>
+              <!-- Circle with thinner border -->
+              <circle cx='10' cy='10' r='8' fill='primaryColor' stroke='primaryColor' stroke-width='1'/>
+              <!-- Larger white check -->
+              <path d='M13.8 7.2c.2.2.23.5.07.7l-.07.1-4.7 4.7a.65.65 0 0 1-.85.1l-.1-.07-2.3-2.3a.65.65 0 0 1 .9-.9l1.9 1.9 4.1-4.1c.23-.23.6-.23.83 0Z' fill='#FFFFFF'/>
+          </svg>",
+                  "primaryColor",
+                  cmp_HorizontalProgressTimeline_Modern.ColorTheme.Primary
+              )
+          )
+      FontSize:
+        PropertyKind: Input
+        DisplayName: Font Size
+        Description: A custom property
+        DataType: Number
+        Default: =13
+      InProgressImage:
+        PropertyKind: Input
+        DisplayName: In Progress Image
+        Description: A custom property
+        DataType: Image
+        Default: |-
+          ="data:image/svg+xml;utf8," & EncodeUrl(
+              Substitute(
+                  "<svg xmlns='http://www.w3.org/2000/svg' width='40px' height='40px' viewBox='0 0 20 20'>
+              <circle cx='10' cy='10' r='8' fill='none' stroke='primaryColor' stroke-width='1'/>
+          </svg>",
+                  "primaryColor",
+                  cmp_HorizontalProgressTimeline_Modern.ColorTheme.Gray
+              )
+          )
+      TableData:
+        PropertyKind: Input
+        DisplayName: Table Data
+        Description: A custom property
+        DataType: Table
+        Default: |
+          =Table(
+              {
+                  Stage: 1,
+                  Title: "Paid",
+                  IsComplete: true
+              },
+              {
+                  Stage: 2,
+                  Title: "Processed",
+                  IsComplete: true
+              },
+              {
+                  Stage: 3,
+                  Title: "Shipped",
+                  IsComplete: false
+              },
+              {
+                  Stage: 4,
+                  Title: "Out for Delivery",
+                  IsComplete: false
+              },
+              {
+                  Stage: 5,
+                  Title: "Delivered",
+                  IsComplete: false
+              }
+          )
+    Properties:
+      Height: =60
+      Width: =App.Height
+    Children:
+      - con_Hori_Progress_Main_2:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Horizontal
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+            X: =Min(0)
+            Y: =Min(0)
+          Children:
+            - galHorizontalProgress_2:
+                Control: Gallery
+                Variant: Horizontal
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(166, 166, 166, 1)
+                  DelayItemLoading: =false
+                  FillPortions: =0
+                  Height: =Parent.Height
+                  Items: =cmp_HorizontalProgressTimeline_Modern.TableData
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  LoadingSpinner: =LoadingSpinner.None
+                  TemplatePadding: =0
+                  TemplateSize: |
+                    =Parent.Width / Max(CountRows(cmp_HorizontalProgressTimeline_Modern.TableData), 1)
+                  Width: =Parent.Width
+                Children:
+                  - con_Hori_Progress_Row_2:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =Parent.TemplateHeight
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =Parent.TemplateWidth
+                        X: =Min(0)
+                        Y: =Min(0)
+                      Children:
+                        - con_Hori_Progress_Container_2:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =2
+                              Height: =40
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =Parent.Width
+                            Children:
+                              - rec_Right_2:
+                                  Control: Rectangle
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: |-
+                                      =With(
+                                          {
+                                              IsNextStepComplete: LookUp(
+                                                  cmp_HorizontalProgressTimeline_Modern.TableData,
+                                                  Stage = ThisItem.Stage + 1
+                                              ).IsComplete
+                                          },
+                                          If(
+                                              IsNextStepComplete || ThisItem.IsComplete,
+                                              ColorValue(cmp_HorizontalProgressTimeline_Modern.ColorTheme.Primary),
+                                              ThisItem.IsComplete,
+                                              ColorValue(cmp_HorizontalProgressTimeline_Modern.ColorTheme.Gray),
+                                              ColorValue(cmp_HorizontalProgressTimeline_Modern.ColorTheme.Gray)
+                                          )
+                                      )
+                                    FocusedBorderThickness: =4
+                                    Height: =rec_Left_2.Height
+                                    Visible: =ThisItem.Stage <> Max(cmp_HorizontalProgressTimeline_Modern.TableData,Stage)
+                                    Width: =(Parent.Width/2) - (Image2_2.Width/2)
+                                    X: =(rec_Left_2.X + rec_Left_2.Width + Image2_2.Width)
+                                    Y: =rec_Left_2.Y
+                              - rec_Left_2:
+                                  Control: Rectangle
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: |-
+                                      = If(
+                                              ThisItem.IsComplete || ThisItem.Stage = cmp_HorizontalProgressTimeline_Modern.ActiveStage.Stage,
+                                              ColorValue(cmp_HorizontalProgressTimeline_Modern.ColorTheme.Primary),
+                                              ColorValue(cmp_HorizontalProgressTimeline_Modern.ColorTheme.Gray)
+                                          )
+                                    FocusedBorderThickness: =4
+                                    Height: =3
+                                    Visible: =ThisItem.Stage <> Min(cmp_HorizontalProgressTimeline_Modern.TableData,Stage)
+                                    Width: =(Parent.Width/2) - (Image2_2.Width/2)
+                                    Y: =(Parent.Height-Self.Height)/2
+                              - Image2_2:
+                                  Control: Image
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Height: =Max(30, (Parent.Height/2))
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Image: |-
+                                      =If(
+                                          ThisItem.Stage = cmp_HorizontalProgressTimeline_Modern.ActiveStage.Stage,
+                                          cmp_HorizontalProgressTimeline_Modern.ActiveStepImage,
+                                          ThisItem.IsComplete,
+                                          cmp_HorizontalProgressTimeline_Modern.CompleteImage,
+                                          cmp_HorizontalProgressTimeline_Modern.InProgressImage
+                                      )
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =Self.Height
+                                    X: =(Parent.Width-Self.Width)/2
+                                    Y: =(Parent.Height-Self.Height)/2
+                        - Container2_2:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - txt_HoriProg_Title_2:
+                                  Control: Text
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    AutoHeight: =true
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =cmp_HorizontalProgressTimeline_Modern.FontSize
+                                    Text: =Upper(ThisItem.Title)
+                                    Width: =Parent.Width
+                                    Y: =Image2_2.Y + Image2_2.Height + (con_Hori_Progress_Row_2.PaddingTop /2)

@@ -1,0 +1,148 @@
+ComponentDefinitions:
+  cmp_MessageBanner:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      Items:
+        PropertyKind: Input
+        DisplayName: Items
+        Description: A custom property
+        DataType: Table
+        Default: |-
+          =Table(
+              {
+                  ID: 1,
+                  Status: "Warning",
+                  Image: "data:image/svg+xml;utf8, " & EncodeUrl(
+                      Substitute(
+                          "<svg xmlns='http://www.w3.org/2000/svg' fill='currentColor' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'><path d='M9.56 3.26a.5.5 0 0 1 .88 0l6.5 12a.5.5 0 0 1-.44.74h-13a.5.5 0 0 1-.44-.74l6.5-12Zm1.76-.47a1.5 1.5 0 0 0-2.64 0l-6.5 12A1.5 1.5 0 0 0 3.5 17h13a1.5 1.5 0 0 0 1.32-2.21l-6.5-12ZM10.5 7.5a.5.5 0 0 0-1 0v4a.5.5 0 1 0 1 0v-4Zm.25 6.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z' fill='currentColor'/></svg>",
+                          "currentColor",
+                          "#664D03"
+                      )
+                  ),
+                  DefaultMessageText: "This is a warning message",
+                  TextColor: "#664D03",
+                  BackgroundColor: "#FFF3CD"
+              },
+              {
+                  ID: 2,
+                  Status: "Error",
+                  Image: "data:image/svg+xml;utf8, " & EncodeUrl(
+                      Substitute(
+                          "<svg xmlns='http://www.w3.org/2000/svg' fill='currentColor' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'><path d='M14.5 3A2.5 2.5 0 0 1 17 5.5v4.1c-.32-.16-.65-.3-1-.4V7H4v7.5c0 .83.67 1.5 1.5 1.5h3.7c.1.35.24.68.4 1H5.5A2.5 2.5 0 0 1 3 14.5v-9A2.5 2.5 0 0 1 5.5 3h9Zm0 1h-9C4.67 4 4 4.67 4 5.5V6h12v-.5c0-.83-.67-1.5-1.5-1.5ZM19 14.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm-4.5.7 1.15 1.15a.5.5 0 0 0 .7-.7l-1.14-1.15 1.14-1.15a.5.5 0 0 0-.7-.7l-1.15 1.14-1.15-1.14a.5.5 0 0 0-.7.7l1.14 1.15-1.14 1.15a.5.5 0 0 0 .7.7l1.15-1.14Z' fill='currentColor'/></svg>",
+                          "currentColor",
+                          "#721C24"
+                      )
+                  ),
+                  DefaultMessageText: "This is an error message",
+                  TextColor: "#721C24",
+                  BackgroundColor: "#F8D7DA"
+              },
+              {
+                  ID: 3,
+                  Status: "Success",
+                  Image: "data:image/svg+xml;utf8, " & EncodeUrl(
+                      Substitute(
+                          "<svg xmlns='http://www.w3.org/2000/svg' fill='currentColor' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'><path d='M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0Z' fill='currentColor'/></svg>",
+                          "currentColor",
+                          "#155724"
+                      )
+                  ),
+                  DefaultMessageText: "This is a success message",
+                  TextColor: "#155724",
+                  BackgroundColor: "#D4EDDA"
+              },
+              {
+                  ID: 4,
+                  Status: "Info",
+                  Image: "data:image/svg+xml;utf8, " & EncodeUrl(
+                      Substitute(
+                          "<svg xmlns='http://www.w3.org/2000/svg' fill='currentColor' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'><path d='M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91Zm.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0ZM18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0ZM3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0Z' fill='currentColor'/></svg>",
+                          "currentColor",
+                          "#004085"
+                      )
+                  ),
+                  DefaultMessageText: "This is an info message",
+                  TextColor: "#004085",
+                  BackgroundColor: "#CCE5FF"
+              }
+          )
+      MessageText:
+        PropertyKind: Input
+        DisplayName: Message Text
+        Description: A custom property
+        DataType: Text
+        Default: =LookUp(cmp_MessageBanner.Items,ID =cmp_MessageBanner.SelectedID).DefaultMessageText
+      SelectedID:
+        PropertyKind: Input
+        DisplayName: SelectedID
+        Description: A custom property
+        DataType: Number
+        Default: =1
+      ShowIcon:
+        PropertyKind: Input
+        DisplayName: ShowIcon
+        Description: A custom property
+        DataType: Boolean
+        Default: =true
+      TextFontSize:
+        PropertyKind: Input
+        DisplayName: TextFontSize
+        Description: A custom property
+        DataType: Number
+        Default: =13
+    Properties:
+      Height: =40
+      Width: =App.Width
+    Children:
+      - con_MsgBanner:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =ColorValue(LookUp(cmp_MessageBanner.Items,ID =cmp_MessageBanner.SelectedID).BackgroundColor)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            PaddingBottom: =5
+            PaddingLeft: =5
+            PaddingRight: =5
+            PaddingTop: =5
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - SVG_2:
+                Control: Image
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Height: =40
+                  Image: =LookUp(cmp_MessageBanner.Items,ID =cmp_MessageBanner.SelectedID).Image
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  Visible: =cmp_MessageBanner.ShowIcon
+                  Width: =40
+                  X: =292
+                  Y: =498
+            - Label2_1:
+                Control: Label
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =ColorValue(LookUp(cmp_MessageBanner.Items,ID =cmp_MessageBanner.SelectedID).TextColor)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  FillPortions: =1
+                  FocusedBorderThickness: =4
+                  FontWeight: =FontWeight.Semibold
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  Size: =cmp_MessageBanner.TextFontSize
+                  Text: =cmp_MessageBanner.MessageText

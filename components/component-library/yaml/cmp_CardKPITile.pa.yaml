@@ -1,0 +1,195 @@
+ComponentDefinitions:
+  cmp_CardKPITile:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      Clickable:
+        PropertyKind: Input
+        DisplayName: Clickable
+        Description: Turn on to make the whole card tappable and run OnTileSelect
+        DataType: Boolean
+        Default: =true
+      Counter:
+        PropertyKind: Input
+        DisplayName: Counter
+        Description: A custom property
+        DataType: Text
+        Default: =134
+      DescriptionColor:
+        PropertyKind: Input
+        DisplayName: Description Color
+        Description: Color of the small label text
+        DataType: Color
+        Default: =RGBA(96, 96, 96, 1)
+      OnTileSelect:
+        PropertyKind: Event
+        DisplayName: On Tile Select
+        Description: Runs when the card is tapped. Only fires when Clickable is true
+        ReturnType: None
+        Default: =Notify("This is a clickable action")
+      PrimaryColor:
+        PropertyKind: Input
+        DisplayName: Primary Color
+        Description: A custom property
+        DataType: Color
+        Default: =ColorValue(Substitute(JSON(App.Theme.Colors.Primary),"""", ""))
+      SVGIcon:
+        PropertyKind: Input
+        DisplayName: SVG Icon
+        Description: A custom property
+        DataType: Image
+        Default: |
+          ="data:image/svg+xml;utf8," &
+          EncodeUrl(
+              Substitute(
+                  "<svg fill='#000000' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'>
+                      <path d='M13.69 14.6c.2.44.3.92.31 1.4H6a3.41 3.41 0 0 1 1.22-2.56l1.82-1.52a2.48 2.48 0 0 0 .9-1.92h.12c.01.37.11.73.29 1.06.15.33.37.62.65.85l1.78 1.53c.39.31.7.71.91 1.16Zm-8.5 3.24c.23.1.48.16.73.16h8.16a1.93 1.93 0 0 0 1.76-1.2c.1-.22.16-.47.16-.72a5.32 5.32 0 0 0-.5-2.31 5.06 5.06 0 0 0-1.44-1.87l-1.82-1.52a.5.5 0 0 1 0-.77l1.82-1.52A5.3 5.3 0 0 0 16 3.92a1.93 1.93 0 0 0-1.2-1.76c-.22-.1-.47-.16-.72-.16H5.92a1.93 1.93 0 0 0-1.76 1.2c-.1.22-.16.47-.16.72A5.34 5.34 0 0 0 5.94 8.1l1.82 1.53c.06.04.1.1.13.17a.5.5 0 0 1-.13.6l-1.82 1.5a5.65 5.65 0 0 0-1.44 1.88 5.32 5.32 0 0 0-.5 2.3 1.93 1.93 0 0 0 1.2 1.77Zm9.22-.91a.96.96 0 0 1-.37.07H5.96c-.14 0-.26-.03-.37-.08-.11-.05-.21-.11-.3-.2a.87.87 0 0 1-.22-.3.98.98 0 0 1-.07-.38 4.45 4.45 0 0 1 1.58-3.37l1.82-1.52A1.53 1.53 0 0 0 8.94 10a1.51 1.51 0 0 0-.54-1.16L6.58 7.33A4.02 4.02 0 0 1 5.4 5.82 4.06 4.06 0 0 1 5 3.96c0-.14.03-.26.08-.37.04-.11.11-.21.2-.3.09-.1.2-.17.3-.22A.98.98 0 0 1 5.97 3h8.08c.14.01.26.04.37.08.11.04.21.1.3.2a.95.95 0 0 1 .29.68 4.43 4.43 0 0 1-1.58 3.37L11.6 8.84a1.51 1.51 0 0 0 0 2.3l1.82 1.53A4.37 4.37 0 0 1 15 16.04c-.01.14-.04.26-.08.37-.04.11-.1.21-.2.3-.1.1-.2.17-.31.22Z' fill='#000000'/>
+                  </svg>",
+                  "#000000",
+                Substitute(
+                      JSON(cmp_CardKPITile.PrimaryColor),
+                      """",
+                      ""
+                  )
+              )
+          )
+      TextDescription:
+        PropertyKind: Input
+        DisplayName: Text Description
+        Description: A custom property
+        DataType: Text
+        Default: ="Text"
+      TileColor:
+        PropertyKind: Input
+        DisplayName: Tile Color
+        Description: Background color of the card
+        DataType: Color
+        Default: =Color.White
+      TitleColor:
+        PropertyKind: Input
+        DisplayName: Title Color
+        Description: Color of the large number
+        DataType: Color
+        Default: =RGBA(36, 36, 36, 1)
+    Properties:
+      Height: =80
+      Width: =240
+    Children:
+      - cntIndicator_IT:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            Width: =Parent.Width
+          Children:
+            - cntIndicatorBody_IT:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0.08)
+                  BorderThickness: =1
+                  Fill: =cmp_CardKPITile.TileColor
+                  Height: =Parent.Height - 6
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  PaddingBottom: =10
+                  PaddingLeft: =12
+                  PaddingRight: =12
+                  PaddingTop: =10
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  Width: =Parent.Width - 6
+                  X: =3
+                  Y: =3
+                Children:
+                  - cntIconBadge_IT:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =ColorFade(cmp_CardKPITile.PrimaryColor, 88%)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =44
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Width: =44
+                      Children:
+                        - imgIconIndicator_IT:
+                            Control: Image
+                            Properties:
+                              AccessibleLabel: ="Indicator icon"
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              Height: =24
+                              Image: =cmp_CardKPITile.SVGIcon
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              Width: =24
+                  - cntIndicatorLabels_IT:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - lblIndicatorDescription_IT:
+                            Control: Text
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              AutoHeight: =true
+                              FontColor: =cmp_CardKPITile.DescriptionColor
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              Size: =12
+                              Text: =cmp_CardKPITile.TextDescription
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Medium
+                        - lblIndicatorNumber_IT:
+                            Control: Text
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              AutoHeight: =true
+                              FontColor: =cmp_CardKPITile.TitleColor
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              Size: =26
+                              Text: =cmp_CardKPITile.Counter
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Bold
+            - btnTileSelect_IT:
+                Control: Button
+                Properties:
+                  AccessibleLabel: |-
+                    =cmp_CardKPITile.TextDescription & ": " & cmp_CardKPITile.Counter
+                  Appearance: ='ButtonCanvas.Appearance'.Transparent
+                  Height: =Parent.Height
+                  IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                  Layout: ='ButtonCanvas.Layout'.TextOnly
+                  OnSelect: =cmp_CardKPITile.OnTileSelect()
+                  Text: =
+                  Visible: =cmp_CardKPITile.Clickable
+                  Width: =Parent.Width

@@ -1,0 +1,322 @@
+ComponentDefinitions:
+  cmp_KPI_Gallery_Cards:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      BackgroundImage:
+        PropertyKind: Input
+        DisplayName: Background Image
+        Description: The svg gradient background image
+        DataType: Image
+        Default: |-
+          ="data:image/svg+xml;utf8," & EncodeUrl(
+              "<svg width='100%' height='100%' xmlns='http://www.w3.org/2000/svg'>
+              <defs>
+                  <linearGradient id='subtleGrayGrad' x1='0%' y1='0%' x2='100%' y2='100%'>
+                      <stop offset='0%' stop-color='" & cmp_KPI_Gallery_Cards.ColorTheme.Gray1Text & "' />
+                      <stop offset='100%' stop-color='" & cmp_KPI_Gallery_Cards.ColorTheme.Gray2Text & "' />
+                  </linearGradient>
+
+                  <filter id='softShadow' x='-40%' y='-40%' width='200%' height='200%'>
+                      <feDropShadow 
+                          dx='0' 
+                          dy='4' 
+                          stdDeviation='6' 
+                          flood-color='#000000' 
+                          flood-opacity='0.20'
+                      />
+                  </filter>
+              </defs>
+
+              <rect 
+                  width='100%' 
+                  height='100%' 
+                  fill='url(#subtleGrayGrad)' 
+                  filter='url(#softShadow)' 
+              />
+          </svg>"
+          )
+      CardTemplateHeight:
+        PropertyKind: Input
+        DisplayName: Card Template Height
+        Description: The gallery template height of each card
+        DataType: Number
+        Default: =100
+      ColorTheme:
+        PropertyKind: Input
+        DisplayName: Color Theme
+        Description: Contains the colors used for the theme
+        DataType: Record
+        Default: |-
+          ={
+              Black: ColorValue("#000000"),
+              Gray1: ColorValue("#F8F8F8"),
+              ButtonHover: RGBA(
+                  248,
+                  248,
+                  248,
+                  0.1
+              ),
+              Gray1Text: "#F8F8F8",
+              Gray2: ColorValue("#ECECEC"),
+              Gray2Text: "#ECECEC",
+              PrimaryGradient1: ColorValue("#da22ff"),
+              PrimaryGradient1Text: "#da22ff",
+              PrimaryGradient2: ColorValue("#ff9b44"),
+              PrimaryGradient2Text: "#ff9b44"
+          }
+      KPIItems:
+        PropertyKind: Input
+        DisplayName: KPI Items
+        Description: The collection of KPI Items
+        DataType: Table
+        Default: |-
+          =With(
+              {
+                  G1: cmp_KPI_Gallery_Cards.ColorTheme.PrimaryGradient1Text,
+                  G2: cmp_KPI_Gallery_Cards.ColorTheme.PrimaryGradient2Text
+              },
+              Table(
+                  {
+                      ID: 1,
+                      Title: "Total Revenue",
+                      Value: Text(
+                          125000,
+                          "[$-en-US]$#,###.00"
+                      ),
+                      Icon: "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'> <defs> <linearGradient id='grad1' x1='0%' y1='0%' x2='100%' y2='100%'> <stop offset='0%' stop-color='" & G1 & "'/> <stop offset='100%' stop-color='" & G2 & "'/> </linearGradient> </defs> <path fill='url(#grad1)' d='M7 9a2 2 0 1 1 4 0 2 2 0 0 1-4 0Zm2-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM3.5 4C2.67 4 2 4.67 2 5.5v7c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5h-11ZM3 5.5c0-.28.22-.5.5-.5H5v1a1 1 0 0 1-1 1H3V5.5ZM3 8h1a2 2 0 0 0 2-2V5h6v1c0 1.1.9 2 2 2h1v2h-1a2 2 0 0 0-2 2v1H6v-1a2 2 0 0 0-2-2H3V8Zm10-3h1.5c.28 0 .5.22.5.5V7h-1a1 1 0 0 1-1-1V5Zm2 6v1.5a.5.5 0 0 1-.5.5H13v-1a1 1 0 0 1 1-1h1ZM5 13H3.5a.5.5 0 0 1-.5-.5V11h1a1 1 0 0 1 1 1v1Zm12-.5a2.5 2.5 0 0 1-2.5 2.5H4.09c.2.58.76 1 1.41 1h9a3.5 3.5 0 0 0 3.5-3.5v-5c0-.65-.42-1.2-1-1.41v6.41Z'/> </svg>")
+                  },
+                  {
+                      ID: 2,
+                      Title: "Active Projects",
+                      Value: 18,
+                      Icon: "data:image/svg+xml;utf8," & EncodeUrl(" <svg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'> <defs> <linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'> <stop offset='0%' stop-color='" & G1 & "'/> <stop offset='100%' stop-color='" & G2 & "'/> </linearGradient> </defs> <path d='M7.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5ZM6 9.5c0-.28.22-.5.5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5ZM7.5 11a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5Zm-5-9A1.5 1.5 0 0 0 2 4.91V12a3 3 0 0 0 3 3h4.5v2h-3a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1h-3v-2H15a3 3 0 0 0 3-3V4.91A1.5 1.5 0 0 0 17.5 2h-15ZM3 12V5h14v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z' fill='url(#grad)'/> </svg> ")
+                  },
+                  {
+                      ID: 3,
+                      Title: "Open Issues",
+                      Value: 42,
+                      Icon: "data:image/svg+xml;utf8," & EncodeUrl(" <svg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'> <defs> <linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'> <stop offset='0%' stop-color='" & G1 & "'/> <stop offset='100%' stop-color='" & G2 & "'/> </linearGradient> </defs> <path d='M10 2a8 8 0 1 1-3.61 15.14l-.12-.07-3.65.92a.5.5 0 0 1-.62-.45v-.08l.01-.08.92-3.64-.07-.12a7.95 7.95 0 0 1-.83-2.9l-.02-.37L2 10a8 8 0 0 1 8-8Zm0 1a7 7 0 0 0-6.1 10.42.5.5 0 0 1 .06.28l-.02.1-.75 3.01 3.02-.75a.5.5 0 0 1 .19-.01l.09.02.09.04A7 7 0 1 0 10 3Zm0 2.5c.28 0 .5.22.5.5v5.5a.5.5 0 0 1-1 0V6c0-.28.22-.5.5-.5Zm0 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z' fill='url(#grad)'/> </svg> ")
+                  },
+                  {
+                      ID: 4,
+                      Title: "On-Time Delivery (%)",
+                      Value: 96,
+                      Icon: "data:image/svg+xml;utf8," & EncodeUrl(" <svg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'> <defs> <linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'> <stop offset='0%' stop-color='" & G1 & "'/> <stop offset='100%' stop-color='" & G2 & "'/> </linearGradient> </defs> <path d='M10 5.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM4.85 7.35l3-3a.5.5 0 1 0-.7-.7L4.5 6.29l-.65-.64a.5.5 0 1 0-.7.7l1 1c.2.2.5.2.7 0ZM12.25 4H10.8c-.1-.35-.23-.68-.39-1h1.85c.97 0 1.75.78 1.75 1.75V6h.88c.57 0 1.1.32 1.34.83l1.62 3.24c.1.2.16.43.16.67v3.76c0 .83-.67 1.5-1.5 1.5h-1.55a2.5 2.5 0 0 1-4.9 0h-1.1a2.5 2.5 0 0 1-4.9 0H3.8c-.96 0-1.75-.78-1.75-1.75V9.78c.31.25.65.46 1 .64v3.83c0 .41.34.75.75.75h.26a2.5 2.5 0 0 1 4.9 0h1.1A2.5 2.5 0 0 1 13 13.05v-8.3a.75.75 0 0 0-.75-.75ZM14 13.5c.48.36.83.89.95 1.5h1.55a.5.5 0 0 0 .5-.5V11h-3v2.5Zm0-3.5h2.7l-1.37-2.72a.5.5 0 0 0-.45-.28H14v3Zm-7.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm4.5 1.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0Z' fill='url(#grad)'/> </svg>")
+                  },
+                  {
+                      ID: 5,
+                      Title: "Customer Satisfaction",
+                      Value: 4.7,
+                      Icon: "data:image/svg+xml;utf8," & EncodeUrl(" <svg xmlns='http://www.w3.org/2000/svg' aria-hidden='true' width='40px' height='40px' viewBox='0 0 20 20'> <defs> <linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'> <stop offset='0%' stop-color='" & G1 & "'/> <stop offset='100%' stop-color='" & G2 & "'/> </linearGradient> </defs> <path d='M8.5 4.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM10 2a2.5 2.5 0 0 0-2.43 3.08l-2.1-.93c-.88-.4-1.92 0-2.32.88-.4.88 0 1.92.88 2.31L7 8.66v2.29l-1.88 4.64a1.75 1.75 0 0 0 3.25 1.32l.08-.22a5.46 5.46 0 0 1-.42-1.62l-.59 1.46a.75.75 0 1 1-1.39-.56l1.88-4.65a1 1 0 0 0 .07-.37V8.66a1 1 0 0 0-.6-.91L4.45 6.43a.74.74 0 0 1-.37-.99.76.76 0 0 1 1-.38l3.91 1.75a2.5 2.5 0 0 0 2.04 0l3.91-1.75c.38-.17.83 0 1 .38.18.38 0 .82-.37.99L12.6 7.75a1 1 0 0 0-.59.91v.55c.32-.1.66-.16 1-.19v-.36l2.97-1.32c.88-.4 1.28-1.43.88-2.31a1.76 1.76 0 0 0-2.32-.88l-2.1.93A2.51 2.51 0 0 0 10 2Zm8 12.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm-2.15-1.85a.5.5 0 0 0-.7 0l-2.65 2.64-.65-.64a.5.5 0 0 0-.7.7l1 1c.2.2.5.2.7 0l3-3a.5.5 0 0 0 0-.7Z' fill='url(#grad)'/> </svg> ")
+                  }
+              )
+          )
+      ShowIcon:
+        PropertyKind: Input
+        DisplayName: Show Icon
+        Description: Shows or Hides the SVG icons
+        DataType: Boolean
+        Default: =true
+      TitleFontSize:
+        PropertyKind: Input
+        DisplayName: Title Font Size
+        Description: The font size of the Title
+        DataType: Number
+        Default: = cmp_KPI_Gallery_Cards.CardTemplateHeight * .10
+      ValueFontSize:
+        PropertyKind: Input
+        DisplayName: Value Font Size
+        Description: The font size of the value
+        DataType: Number
+        Default: =cmp_KPI_Gallery_Cards.TitleFontSize *3
+    Properties:
+      Height: =App.Height
+      Width: =App.Width
+    Children:
+      - galKPI:
+          Control: Gallery
+          Variant: Vertical
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DelayItemLoading: =false
+            Height: =Parent.Height
+            Items: =cmp_KPI_Gallery_Cards.KPIItems
+            LoadingSpinner: =LoadingSpinner.None
+            TemplatePadding: =20
+            TemplateSize: =cmp_KPI_Gallery_Cards.CardTemplateHeight
+            Width: =Parent.Width
+            WrapCount: =Min( RoundDown(Self.Width / 350, 0),4)
+            X: =Min(0)
+            Y: =Min(0)
+          Children:
+            - kpi_Background:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Height: =Parent.TemplateHeight
+                  Image: =cmp_KPI_Gallery_Cards.BackgroundImage
+                  OnSelect: =Select(Parent)
+                  RadiusBottomLeft: =con_KPI_Main.RadiusBottomLeft
+                  RadiusBottomRight: =con_KPI_Main.RadiusBottomLeft
+                  RadiusTopLeft: =con_KPI_Main.RadiusBottomLeft
+                  RadiusTopRight: =con_KPI_Main.RadiusBottomLeft
+                  Width: =Parent.TemplateWidth
+                  X: =Min(0)
+                  Y: =Min(0)
+            - con_KPI_Main:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.TemplateHeight
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  PaddingBottom: =4
+                  PaddingLeft: =4
+                  PaddingRight: =4
+                  PaddingTop: =4
+                  RadiusBottomLeft: =18
+                  RadiusBottomRight: =18
+                  RadiusTopLeft: =18
+                  RadiusTopRight: =18
+                  Width: =Parent.TemplateWidth
+                  X: =Min(0)
+                  Y: =Min(0)
+                Children:
+                  - con_KPI_Image:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =cmp_KPI_Gallery_Cards.ShowIcon
+                        Width: =Parent.Width *.20
+                      Children:
+                        - img_Kpi:
+                            Control: Image
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              Height: =con_KPI_Image.Height *.50
+                              Image: =ThisItem.Icon
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnSelect: =//Select(Parent)
+                              Width: =Self.Height
+                  - con_KPI_Header:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Height: =50
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =0
+                        PaddingBottom: =4
+                        PaddingLeft: =4
+                        PaddingRight: =4
+                        PaddingTop: =4
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - lbl_kpi_Title:
+                            Control: Label
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              Color: =cmp_KPI_Gallery_Cards.ColorTheme.Black
+                              FontWeight: =FontWeight.Semibold
+                              Height: =40
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =
+                              Size: =cmp_KPI_Gallery_Cards.TitleFontSize
+                              Text: =ThisItem.Title
+                              Width: =Parent.Width
+                        - HtmlText1:
+                            Control: HtmlViewer
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Height: =44
+                              HtmlText: |-
+                                =With(
+                                    {
+                                        FontSize: cmp_KPI_Gallery_Cards.ValueFontSize,
+                                        Gradient1: cmp_KPI_Gallery_Cards.ColorTheme.PrimaryGradient1Text,
+                                        Gradient2: cmp_KPI_Gallery_Cards.ColorTheme.PrimaryGradient2Text
+                                    },
+                                    "<div style='
+                                        font-size:" & FontSize & "px;
+                                        font-weight:1000;
+                                        background: linear-gradient(135deg, " & Gradient1 & " 0%, " & Gradient2 & " 100%);
+                                        -webkit-background-clip:text;
+                                        color:transparent;
+                                    '>" & ThisItem.Value & "</div>"
+                                )
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =22
+            - con_KPI_Button:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.TemplateHeight
+                  RadiusBottomLeft: =con_KPI_Main.RadiusBottomLeft
+                  RadiusBottomRight: =con_KPI_Main.RadiusBottomLeft
+                  RadiusTopLeft: =con_KPI_Main.RadiusBottomLeft
+                  RadiusTopRight: =con_KPI_Main.RadiusBottomLeft
+                  Width: =Parent.TemplateWidth
+                  X: =Min(0)
+                  Y: =Min(0)
+                Children:
+                  - btn_KPI_Select:
+                      Control: Classic/Button
+                      Properties:
+                        BorderColor: =cmp_KPI_Gallery_Cards.ColorTheme.Gray1
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        DisplayMode: =DisplayMode.View
+                        Fill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderColor: =cmp_KPI_Gallery_Cards.ColorTheme.Black
+                        Height: =Parent.Height
+                        HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                        HoverColor: =cmp_KPI_Gallery_Cards.ColorTheme.ButtonHover
+                        HoverFill: =ColorFade( cmp_KPI_Gallery_Cards.ColorTheme.ButtonHover, -20%)
+                        OnSelect: =
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        PressedBorderColor: =Self.Fill
+                        PressedColor: =Self.Fill
+                        PressedFill: =Self.Color
+                        RadiusBottomLeft: =kpi_Background.RadiusBottomLeft
+                        RadiusBottomRight: =kpi_Background.RadiusBottomLeft
+                        RadiusTopLeft: =kpi_Background.RadiusBottomLeft
+                        RadiusTopRight: =kpi_Background.RadiusBottomLeft
+                        Text: =
+                        Tooltip: |-
+                          =ThisItem.Title & ": " & ThisItem.Value
+                        Width: =Parent.Width

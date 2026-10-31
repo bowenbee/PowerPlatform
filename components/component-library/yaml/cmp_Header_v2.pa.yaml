@@ -1,0 +1,267 @@
+ComponentDefinitions:
+  cmp_Header_v2:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      CurrentUserDetails:
+        PropertyKind: Input
+        DisplayName: Current User Details
+        Description: A custom property
+        DataType: Record
+        Default: =User()
+      FullMenu:
+        PropertyKind: Input
+        DisplayName: Full Menu
+        Description: A custom property
+        DataType: Boolean
+        Default: =true
+      Icon:
+        PropertyKind: Input
+        DisplayName: Icon
+        Description: A custom property
+        DataType: Text
+        Default: =Icon.Home
+      Logo:
+        PropertyKind: Input
+        DisplayName: Logo
+        Description: A custom property
+        DataType: Image
+        Default: |-
+          ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>")
+      LogoIcon:
+        PropertyKind: Input
+        DisplayName: Logo Icon
+        Description: A custom property
+        DataType: Image
+        Default: |-
+          ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>")
+      OnSelectedIcon:
+        PropertyKind: Event
+        DisplayName: On Selected Icon
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      ShowIcon:
+        PropertyKind: Input
+        DisplayName: Show Icon
+        Description: A custom property
+        DataType: Boolean
+        Default: =true
+      Theme:
+        PropertyKind: Input
+        DisplayName: Theme
+        Description: A custom property
+        DataType: Record
+        Default: |-
+          ={
+              PrimColor: "#1f2937",
+              LiteColor: "#4b5563",
+              TextColor: RGBA(
+                  255,
+                  255,
+                  255,
+                  1
+              ),
+              Font: App.Theme.Font,
+              Title_FontSize_Desktop: 20,
+              Title_FontSize_Mobile: 15,
+              UserFontSize_Desktop: 14,
+              UserFontSize_Mobile: 12,
+              LogoPadding_Desktop: 0,
+              LogoPadding_Mobile: 0
+          }
+      Title:
+        PropertyKind: Input
+        DisplayName: Title
+        Description: A custom property
+        DataType: Text
+        Default: '=Coalesce( App.ActiveScreen.Name,"Title") '
+    Properties:
+      Height: =48
+      Width: =App.Width
+    Children:
+      - con_root:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - HtmlText2:
+                Control: HtmlViewer
+                Properties:
+                  Font: =Font.'Segoe UI'
+                  Height: =Parent.Height *2 +2
+                  HtmlText: |-
+                    =$"<div style='
+                    width: {Parent.Width}px;
+                    height: {Parent.Height}px;
+                    background: linear-gradient(0deg, {cmp_Header_v2.Theme.LiteColor} 0%,{cmp_Header_v2.Theme.PrimColor} 100%);'></div>"
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Width: =Parent.Width
+            - con_Menu:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =5 + If(cmp_Header_v2.ShowIcon,50,0)
+                  PaddingRight: =5
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                Children:
+                  - img_LogoIcon:
+                      Control: Image
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =40
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Image: =cmp_Header_v2.LogoIcon
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                        PaddingLeft: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                        PaddingRight: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                        PaddingTop: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Visible: =cmp_Header_v2.FullMenu = false
+                        Width: =40
+                  - img_LogoFull:
+                      Control: Image
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =50
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Image: =cmp_Header_v2.Logo
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =cmp_Header_v2.Theme.LogoPadding_Desktop
+                        PaddingLeft: =cmp_Header_v2.Theme.LogoPadding_Desktop
+                        PaddingRight: =cmp_Header_v2.Theme.LogoPadding_Desktop
+                        PaddingTop: =cmp_Header_v2.Theme.LogoPadding_Desktop
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Visible: =cmp_Header_v2.FullMenu
+                        Width: =135
+                  - Container10:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =45
+                        LayoutMinWidth: =55
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txt_User:
+                            Control: ModernText
+                            Properties:
+                              Align: =Align.Right
+                              Color: =cmp_Header_v2.Theme.TextColor
+                              FillPortions: =1
+                              Font: =cmp_Header_v2.Theme.Font
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =If(cmp_Header_v2.FullMenu,cmp_Header_v2.Theme.UserFontSize_Desktop,cmp_Header_v2.Theme.UserFontSize_Mobile)
+                              Text: =cmp_Header_v2.CurrentUserDetails.FullName
+                              Visible: =cmp_Header_v2.FullMenu && App.ActiveScreen.Size <>1
+                        - img_User:
+                            Control: Image
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =35
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Image: =cmp_Header_v2.CurrentUserDetails.Image
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              RadiusBottomLeft: =50
+                              RadiusBottomRight: =50
+                              RadiusTopLeft: =50
+                              RadiusTopRight: =50
+                              Width: =35
+            - txt_Title:
+                Control: ModernText
+                Properties:
+                  Align: =Align.Center
+                  Color: =cmp_Header_v2.Theme.TextColor
+                  Font: =cmp_Header_v2.Theme.Font
+                  FontWeight: =FontWeight.Bold
+                  Height: =Parent.Height
+                  PaddingBottom: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                  PaddingLeft: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                  PaddingRight: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                  PaddingTop: =cmp_Header_v2.Theme.LogoPadding_Mobile
+                  Size: =If(cmp_Header_v2.FullMenu,cmp_Header_v2.Theme.Title_FontSize_Desktop,cmp_Header_v2.Theme.Title_FontSize_Mobile)
+                  Text: =cmp_Header_v2.Title
+                  Width: =Parent.Width
+      - ico_Home:
+          Control: Classic/Icon
+          Properties:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            Color: =cmp_Header_v2.Theme.TextColor
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(220, 220, 220, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =Parent.Height
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =Self.Color
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Icon: =cmp_Header_v2.Icon
+            OnSelect: =cmp_Header_v2.OnSelectedIcon();
+            PaddingBottom: =10
+            PaddingLeft: =10
+            PaddingRight: =10
+            PaddingTop: =10
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColorFade(cmp_Header_v2.Theme.TextColor, -20%)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Tooltip: ="Home"
+            Visible: =cmp_Header_v2.ShowIcon
+            Width: =Self.Height
+            X: =5

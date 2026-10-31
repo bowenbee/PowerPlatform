@@ -1,0 +1,361 @@
+ComponentDefinitions:
+  cmp_Date_WeekOf_Modern:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      DateFormat:
+        PropertyKind: Input
+        DisplayName: Date Format
+        Description: A custom property
+        DataType: Text
+        Default: ="m/dd/yyyy"
+      DateOutputs:
+        PropertyKind: Output
+        DisplayName: Date Outputs
+        Description: A custom property
+        DataType: Record
+      NextWeekOnSelect:
+        PropertyKind: Event
+        DisplayName: Next Week On Select
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      PriorWeekOnSelect:
+        PropertyKind: Event
+        DisplayName: Prior Week On Select
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      ShowHeader:
+        PropertyKind: Input
+        DisplayName: ShowHeader
+        Description: A custom property
+        DataType: Boolean
+        Default: =true
+      WeekStartDay:
+        PropertyKind: Input
+        DisplayName: WeekStartDay
+        Description: A custom property
+        RaiseOnReset: true
+        DataType: Text
+        Default: =StartOfWeek.Monday
+    Properties:
+      DateOutputs: =dd_WeekSelect_1.Selected
+      Height: =90
+      OnReset: |
+        =Set(
+            varSelectedWeekOf,
+            DateAdd(
+                Today(),
+                -1 * (Weekday(
+                    Today(),
+                    cmp_Date_WeekOf_Modern.WeekStartDay
+                ) - 1),
+                TimeUnit.Days
+            )
+        );
+      Width: =320
+    Children:
+      - cmp_WeeKOf_SelMain_1:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            PaddingBottom: =2
+            PaddingLeft: =2
+            PaddingRight: =2
+            PaddingTop: =2
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+            X: =Min(0)
+            Y: =Min(0)
+          Children:
+            - cmp_WeeKOf_SelHeader_1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =30
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =2
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =2
+                  PaddingBottom: =2
+                  PaddingLeft: =2
+                  PaddingRight: =2
+                  PaddingTop: =2
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Visible: =cmp_Date_WeekOf_Modern.ShowHeader
+                Children:
+                  - txt_WeekOf_Year_1:
+                      Control: ModernText
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =RGBA(51, 51, 51, 1)
+                        FillPortions: =1
+                        Height: =32
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =10
+                        PaddingTop: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =12
+                        Text: ="Week of"
+                        Width: =96
+                  - btn_WeekOf_Year_Reset_1:
+                      Control: ModernButton
+                      Properties:
+                        Align: =Align.Right
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Appearance: =ButtonAppearance.Transparent
+                        Color: =App.Theme.Colors.Primary
+                        FontWeight: =FontWeight.Normal
+                        Height: =32
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =96
+                        OnSelect: =Reset(cmp_Date_WeekOf_Modern)
+                        PaddingBottom: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =5
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        Size: =12
+                        Text: ="Reset"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =100
+            - cmp_WeeKOf_SelFooter_1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =2
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =2
+                  PaddingBottom: =2
+                  PaddingLeft: =2
+                  PaddingRight: =2
+                  PaddingTop: =2
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                Children:
+                  - ButtonCanvas4:
+                      Control: ModernButton
+                      Properties:
+                        Align: =Align.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        FontWeight: =""
+                        Height: =32
+                        Icon: ="ChevronLeft"
+                        Layout: =ButtonLayout.IconOnly
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =Set(
+                              varSelectedWeekOf,
+                              DateAdd(
+                                  Coalesce(
+                                      varSelectedWeekOf,
+                                      dd_WeekSelect_1.Selected.WeekStart
+                                  ),
+                                  -7,
+                                  TimeUnit.Days
+                              )
+                          );
+                          cmp_Date_WeekOf_Modern.PriorWeekOnSelect();
+                        PaddingBottom: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =5
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        Size: =0
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =32
+                  - dd_WeekSelect_1:
+                      Control: ModernDropdown
+                      Properties:
+                        Appearance: =Appearance.Outline
+                        BorderColor: =ColorValue("#A6A6A6")
+                        BorderThickness: =1
+                        Default: |-
+                          =// Same record shape as Items (real dates, not text). Blank selected week = current week
+                          With(
+                              {
+                                  WeekStartDate: Coalesce(
+                                      varSelectedWeekOf,
+                                      DateAdd(
+                                          Today(),
+                                          -1 * (Weekday(Today(), cmp_Date_WeekOf_Modern.WeekStartDay) - 1),
+                                          TimeUnit.Days
+                                      )
+                                  )
+                              },
+                              {
+                                  ISOWeekNumber: ISOWeekNum(WeekStartDate),
+                                  WeekStart: WeekStartDate,
+                                  WeekEnd: DateAdd(WeekStartDate, 6, TimeUnit.Days),
+                                  Title: Text(WeekStartDate, cmp_Date_WeekOf_Modern.DateFormat) & " - " & Text(
+                                      DateAdd(WeekStartDate, 6, TimeUnit.Days),
+                                      cmp_Date_WeekOf_Modern.DateFormat
+                                  )
+                              }
+                          )
+                        FillPortions: =1
+                        Height: =32
+                        ItemDisplayText: =ThisItem.'Title'
+                        Items: |-
+                          =// Generate all ISO weeks for the selected year (or current year if none selected)
+                          With(
+                              {
+                                  SelectedYear: If(
+                                      !IsBlank(varSelectedWeekOf),
+                                      Year(varSelectedWeekOf),
+                                      Year(Today())
+                                  ),
+                                  WeekStartDay: cmp_Date_WeekOf_Modern.WeekStartDay,
+                                  DateFormat: cmp_Date_WeekOf_Modern.DateFormat
+                              },
+                              // Find the start of ISO Week 1 (based on Jan 4th rule)
+                              With(
+                                  {
+                                      StartOfISOWeek1: DateAdd(
+                                          Date(
+                                              SelectedYear,
+                                              1,
+                                              4
+                                          ),
+                                          1 - Weekday(
+                                              Date(
+                                                  SelectedYear,
+                                                  1,
+                                                  4
+                                              ),
+                                              WeekStartDay
+                                          ),
+                                          TimeUnit.Days
+                                      )
+                                  },
+                                  // Build a list of weeks (up to 54)
+                                  Filter(
+                                      ForAll(
+                                          Sequence(54),
+                                          With(
+                                              {
+                                                  WeekStart: DateAdd(
+                                                      StartOfISOWeek1,
+                                                      (Value - 1) * 7,
+                                                      TimeUnit.Days
+                                                  )
+                                              },
+                                              If(
+                                                  // Include only valid weeks belonging to this year
+                                                  Year(WeekStart) = SelectedYear || (Year(WeekStart) = SelectedYear - 1 && Month(WeekStart) = 12),
+                                                  {
+                                                      ISOWeekNumber: ISOWeekNum(WeekStart),
+                                                      WeekStart: WeekStart,
+                                                      WeekEnd: DateAdd(
+                                                          WeekStart,
+                                                          6,
+                                                          TimeUnit.Days
+                                                      ),
+                                                      Title: Text(
+                                                          WeekStart,
+                                                          DateFormat
+                                                      ) & " - " & Text(
+                                                          DateAdd(
+                                                              WeekStart,
+                                                              6,
+                                                              TimeUnit.Days
+                                                          ),
+                                                          DateFormat
+                                                      )
+                                                  }
+                                              )
+                                          )
+                                      ),
+                                      !IsBlank(WeekStart)
+                                  )
+                              )
+                          )
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =0
+                        OnChange: |-
+                          =// Never allow an empty selection: if cleared, restore the current week
+                          If(
+                              IsBlank(dd_WeekSelect_1.Selected.WeekStart),
+                              Reset(dd_WeekSelect_1),
+                              Set(
+                                  varSelectedWeekOf,
+                                  dd_WeekSelect_1.Selected.WeekStart
+                              )
+                          );
+                        PaddingLeft: =12
+                        Size: =12
+                        Width: =320
+                  - ButtonCanvas4_1:
+                      Control: ModernButton
+                      Properties:
+                        Align: =Align.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        FontWeight: =""
+                        Height: =32
+                        Icon: ="ChevronRight"
+                        Layout: =ButtonLayout.IconOnly
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =Set(
+                              varSelectedWeekOf,
+                              DateAdd(
+                                  Coalesce(
+                                      varSelectedWeekOf,
+                                      dd_WeekSelect_1.Selected.WeekStart
+                                  ),
+                                  7,
+                                  TimeUnit.Days
+                              )
+                          );
+                          cmp_Date_WeekOf_Modern.NextWeekOnSelect();
+                        PaddingBottom: =5
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =5
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        Size: =0
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =32

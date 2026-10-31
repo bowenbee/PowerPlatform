@@ -1,0 +1,605 @@
+ComponentDefinitions:
+  cmp_Date_Year_Month_WeekOf:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      DefaultMonth:
+        PropertyKind: Input
+        DisplayName: DefaultMonth
+        Description: A custom property
+        DataType: Text
+        Default: |-
+          =Text(
+              Date(
+                  Year(Today()),
+                  Month(Today()),
+                  1
+              ),
+              "mmmm"
+          )
+      DefaultYear:
+        PropertyKind: Input
+        DisplayName: DefaultYear
+        Description: A custom property
+        DataType: Number
+        Default: =Self.EndingYear
+      EndingYear:
+        PropertyKind: Input
+        DisplayName: EndingYear
+        Description: A custom property
+        DataType: Number
+        Default: =Year(Today())
+      SelectWeekOfDates:
+        PropertyKind: Output
+        DisplayName: SelectWeekOfDates
+        Description: A custom property
+        DataType: Table
+      StartingYear:
+        PropertyKind: Input
+        DisplayName: StartingYear
+        Description: A custom property
+        DataType: Number
+        Default: =Self.EndingYear - 2
+      WeekStartDay:
+        PropertyKind: Input
+        DisplayName: WeekStartDay
+        Description: A custom property
+        DataType: Text
+        Default: =StartOfWeek.Monday
+      WeekTable:
+        PropertyKind: Output
+        DisplayName: WeekTable
+        Description: All weeks (with their dates) for the selected year and month
+        DataType: Table
+    Properties:
+      Fill: =Color.White
+      Height: =280
+      OnReset: |-
+        =Reset(dd_Year);
+        Reset(dd_Months);
+        Reset(dd_week)
+      SelectWeekOfDates: =dd_week.Selected.data
+      WeekTable: |-
+        =IfError(
+            With(
+                {
+                    FirstDayOfMonth: Date(
+                        dd_Year.Selected.Value,
+                        dd_Months.Selected.ID,
+                        1
+                    ),
+                    LastDayInMonth: DateAdd(
+                        DateAdd(
+                            Date(
+                                dd_Year.Selected.Value,
+                                dd_Months.Selected.ID,
+                                1
+                            ),
+                            1,
+                            TimeUnit.Months
+                        ),
+                        -1,
+                        TimeUnit.Days
+                    )
+                },
+                With(
+                    {
+                        CalendarWeekStart: DateAdd(
+                            FirstDayOfMonth,
+                            -(Weekday(
+                                FirstDayOfMonth,
+                                cmp_Date_Year_Month_WeekOf.WeekStartDay
+                            ) - 1),
+                            TimeUnit.Days
+                        ),
+                        CalendarWeekEnd: DateAdd(
+                            LastDayInMonth,
+                            7 - Weekday(
+                                LastDayInMonth,
+                                cmp_Date_Year_Month_WeekOf.WeekStartDay
+                            ),
+                            TimeUnit.Days
+                        )
+                    },
+                    With(
+                        {
+                            CalendarDayRangeCount: DateDiff(
+                                CalendarWeekStart,
+                                CalendarWeekEnd,
+                                TimeUnit.Days
+                            ) + 1
+                        },
+                        GroupBy(
+                            ForAll(
+                                Sequence(CalendarDayRangeCount),
+                                With(
+                                    {
+                                        ThisDate: DateAdd(
+                                            CalendarWeekStart,
+                                            Value - 1,
+                                            TimeUnit.Days
+                                        ),
+                                        WeekStart: DateAdd(
+                                            DateAdd(
+                                                CalendarWeekStart,
+                                                Value - 1,
+                                                TimeUnit.Days
+                                            ),
+                                            -1 * (Weekday(
+                                                DateAdd(
+                                                    CalendarWeekStart,
+                                                    Value - 1,
+                                                    TimeUnit.Days
+                                                ),
+                                                cmp_Date_Year_Month_WeekOf.WeekStartDay
+                                            ) - 1),
+                                            TimeUnit.Days
+                                        ),
+                                        WeekEnd: DateAdd(
+                                            DateAdd(
+                                                CalendarWeekStart,
+                                                Value - 1,
+                                                TimeUnit.Days
+                                            ),
+                                            7 - Weekday(
+                                                DateAdd(
+                                                    CalendarWeekStart,
+                                                    Value - 1,
+                                                    TimeUnit.Days
+                                                ),
+                                                cmp_Date_Year_Month_WeekOf.WeekStartDay
+                                            ),
+                                            TimeUnit.Days
+                                        )
+                                    },
+                                    {
+                                        Date: ThisDate,
+                                        ISOWeekNum: ISOWeekNum(ThisDate),
+                                        WeekStart: WeekStart,
+                                        WeekEnd: WeekEnd,
+                                        Title: Concatenate(
+                                            Text(
+                                                WeekStart,
+                                                "m/d"
+                                            ),
+                                            " to ",
+                                            Text(
+                                                WeekEnd,
+                                                "m/d"
+                                            )
+                                        )
+                                    }
+                                )
+                            ),
+                            Title,
+                            data
+                        )
+                    )
+                )
+            ),
+            // Fallback if error
+            GroupBy(
+                Table(
+                    {
+                        Date: Today(),
+                        ISOWeekNum: ISOWeekNum(Today()),
+                        WeekStart: Today(),
+                        WeekEnd: Today(),
+                        Title: Text(
+                            Today(),
+                            "m/d/yyyy"
+                        ) & " - " & Text(
+                            Today(),
+                            "m/d/yyyy"
+                        )
+                    }
+                ),
+                Title,
+                data
+            )
+        )
+      Width: =270
+    Children:
+      - con_WeekOf_Main:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =5
+            PaddingBottom: =5
+            PaddingLeft: =5
+            PaddingRight: =5
+            PaddingTop: =5
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - con_WeekOf_Year:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =80
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - con_WeekOf_Head_Year:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =30
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =30
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txt_WeekOf_Year:
+                            Control: Text
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              Height: =dd_Year.Height
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              PaddingRight: =10
+                              Text: ="Year"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Semibold
+                        - btn_WeekOf_Year_Reset:
+                            Control: Button
+                            Properties:
+                              AccessibleLabel: ="Reset year"
+                              Align: =Align.Right
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =App.Theme.Colors.Primary
+                              FontWeight: =FontWeight.Semibold
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              OnSelect: =Reset(dd_Year);
+                              Text: ="Reset"
+                              Width: =60
+                  - con_WeekOf_dd_Year:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =2
+                        Height: =30
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =2
+                        PaddingLeft: =2
+                        PaddingRight: =2
+                        PaddingTop: =2
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - dd_Year:
+                            Control: DropDown
+                            Properties:
+                              AccessibleLabel: ="Year"
+                              Appearance: ='DropdownCanvas.Appearance'.FilledDarker
+                              BorderRadius: =8
+                              DefaultSelectedItems: =[Coalesce(cmp_Date_Year_Month_WeekOf.DefaultYear, Year(Today()))]
+                              FillPortions: =1
+                              Items: |-
+                                =ForAll(
+                                    Sequence(
+                                        (cmp_Date_Year_Month_WeekOf.EndingYear - cmp_Date_Year_Month_WeekOf.StartingYear) +1,
+                                        1
+                                    ),
+                                   cmp_Date_Year_Month_WeekOf.StartingYear + (ThisRecord.Value-1)
+                                )
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              X: =40
+                              Y: =40
+            - con_WeekOf_Month:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =80
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - con_WeekOf_Head_Month:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =30
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txt_WeekOf_Month:
+                            Control: Text
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              Height: =dd_Year.Height
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              PaddingRight: =10
+                              Text: ="Month"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Semibold
+                        - btn_WeekOf_Month_Reset:
+                            Control: Button
+                            Properties:
+                              AccessibleLabel: ="Reset month"
+                              Align: =Align.Right
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =App.Theme.Colors.Primary
+                              FontWeight: =FontWeight.Semibold
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              OnSelect: =Reset(dd_Months);
+                              Text: ="Reset"
+                              Width: =60
+                  - con_WeekOf_dd_Month:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =2
+                        Height: =30
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =2
+                        PaddingLeft: =2
+                        PaddingRight: =2
+                        PaddingTop: =2
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - dd_Months:
+                            Control: DropDown
+                            Properties:
+                              AccessibleLabel: ="Month"
+                              Appearance: ='DropdownCanvas.Appearance'.FilledDarker
+                              BorderRadius: =8
+                              DefaultSelectedItems: |-
+                                =With(
+                                    {
+                                        Months: ForAll(
+                                            Sequence(12),
+                                            {
+                                                ID: ThisRecord.Value,
+                                                Name: Text(
+                                                    Date(
+                                                        Year(Today()),
+                                                        ThisRecord.Value,
+                                                        1
+                                                    ),
+                                                    "mmmm"
+                                                )
+                                            }
+                                        )
+                                    },
+                                    Coalesce(
+                                        LookUp(Months, Name = cmp_Date_Year_Month_WeekOf.DefaultMonth),
+                                        LookUp(Months, ID = Month(Today()))
+                                    )
+                                )
+                              FillPortions: =1
+                              Items: |-
+                                =ForAll(
+                                    Sequence(12),
+                                    {
+                                        ID: ThisRecord.Value,
+                                        Name: Text(
+                                            Date(
+                                                Year(Today()),
+                                                ThisRecord.Value,
+                                                1
+                                            ),
+                                            "mmmm"
+                                        )
+                                    }
+                                )
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              X: =40
+                              Y: =40
+                            Children:
+                              - Name1:
+                                  Control: DropDownDataField
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Name"
+                                    FieldName: ="Name"
+                                    FieldType: ="s"
+                                    Order: =1
+            - con_WeekOf_WeekOf_Modern:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =80
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - con_WeekOf_Head_WeekOf:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =30
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txt_WeekOf_Week:
+                            Control: Text
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              Height: =dd_Year.Height
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              PaddingRight: =10
+                              Text: ="Week of"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Semibold
+                        - btn_WeekOf_Week_Reset:
+                            Control: Button
+                            Properties:
+                              AccessibleLabel: ="Reset week"
+                              Align: =Align.Right
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =App.Theme.Colors.Primary
+                              FontWeight: =FontWeight.Semibold
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              OnSelect: =Reset(dd_week);
+                              Text: ="Reset"
+                              Width: =60
+                  - con_WeekOf_dd_WeekOf:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =2
+                        Height: =30
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =2
+                        PaddingLeft: =2
+                        PaddingRight: =2
+                        PaddingTop: =2
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - dd_week:
+                            Control: DropDown
+                            Properties:
+                              AccessibleLabel: ="Week"
+                              Appearance: ='DropdownCanvas.Appearance'.FilledDarker
+                              BorderRadius: =8
+                              DefaultSelectedItems: |-
+                                =Coalesce(
+                                    LookUp(
+                                        cmp_Date_Year_Month_WeekOf.WeekTable,
+                                        Today() >= First(data).WeekStart && Today() <= First(data).WeekEnd
+                                    ),
+                                    First(cmp_Date_Year_Month_WeekOf.WeekTable)
+                                )
+                              FillPortions: =1
+                              Items: =cmp_Date_Year_Month_WeekOf.WeekTable
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              X: =40
+                              Y: =40
+                            Children:
+                              - Title1:
+                                  Control: DropDownDataField
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Title"
+                                    FieldName: ="Title"
+                                    FieldType: ="s"
+                                    Order: =1

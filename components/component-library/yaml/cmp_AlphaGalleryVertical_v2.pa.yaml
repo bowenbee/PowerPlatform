@@ -1,0 +1,385 @@
+ComponentDefinitions:
+  cmp_AlphaGalleryVertical_v2:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      BandRowColor1:
+        PropertyKind: Input
+        DisplayName: Band Row Color 1
+        Description: A custom property
+        DataType: Color
+        Default: =RGBA(244, 244, 244, 1)
+      BandRowColor2:
+        PropertyKind: Input
+        DisplayName: Band Row Color 2
+        Description: A custom property
+        DataType: Color
+        Default: =ColorFade(Self.BandRowColor1,60%)
+      FilterNumbers:
+        PropertyKind: Input
+        DisplayName: Filter Numbers
+        Description: "If true, show # symbol, else don't show #"
+        DataType: Boolean
+        Default: =true
+      FontSize:
+        PropertyKind: Input
+        DisplayName: Font Size
+        Description: A custom property
+        DataType: Number
+        Default: =12
+      FontStyle:
+        PropertyKind: Input
+        DisplayName: Font Style
+        Description: A custom property
+        DataType: Text
+        Default: =Font.'Open Sans'
+      GalleryFill:
+        PropertyKind: Input
+        DisplayName: Gallery Fill
+        Description: A custom property
+        DataType: Color
+        Default: =RGBA(244, 244, 244, 1)
+      HoverFillColor:
+        PropertyKind: Input
+        DisplayName: HoverFill Color
+        Description: A custom property
+        DataType: Color
+        Default: =ColorFade(Self.PrimaryColor,90%)
+      OrientationIsVertical:
+        PropertyKind: Input
+        DisplayName: Orientation is Vertical
+        Description: Whether gallery should be vertical or horizontal
+        DataType: Boolean
+        Default: =true
+      PrimaryColor:
+        PropertyKind: Input
+        DisplayName: Primary Color
+        Description: The pirmary color for the component letter selection
+        DataType: Color
+        Default: =RGBA(202, 30, 46, 1)
+      SelectedLetter:
+        PropertyKind: Output
+        DisplayName: SelectedLetter
+        Description: A custom property
+        DataType: Text
+      UseBandedRows:
+        PropertyKind: Input
+        DisplayName: Use Banded Rows
+        Description: Will show banded rows as opposed to one solid color
+        DataType: Boolean
+        Default: =false
+    Properties:
+      Fill: =If(Self.UseBandedRows, Self.BandRowColor1,Self.GalleryFill)
+      Height: =If(Self.OrientationIsVertical,Coalesce(App.Height, App.ActiveScreen.Height),40)
+      OnReset: =Set(varSelectedLetter,If(cmp_AlphaGalleryVertical_v2.OrientationIsVertical, First(galLettersVert.AllItems).Letter,First(galLettersHori.AllItems).Letter))
+      SelectedLetter: =Coalesce(varSelectedLetter, "All")
+      Width: =If(Self.OrientationIsVertical,40, Coalesce(App.Width, App.ActiveScreen.Width))
+    Children:
+      - con_Letter_Main:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Parent.Fill
+            Height: =Parent.Height
+            LayoutDirection: =If(Parent.OrientationIsVertical, LayoutDirection.Vertical,LayoutDirection.Horizontal)
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width-rectangleSpacerHorizontal.Width
+          Children:
+            - galLettersVert:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  AccessibleLabel: ="Contains Alphabet List to Select"
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
+                  Default: ={}
+                  DelayItemLoading: =false
+                  Fill: =cmp_AlphaGalleryVertical_v2.GalleryFill
+                  FillPortions: =0
+                  Height: =Parent.Height
+                  Items: |-
+                    =With(
+                        {
+                            Num: Table(
+                                {
+                                    Letter: Char(35),
+                                    Number: 35
+                                }
+                            ),
+                            All: Table(
+                                {
+                                    Letter: "All",
+                                    Number: 0
+                                }
+                            ),
+                            NumberSequence: Sequence(
+                                26,
+                                1,
+                                1
+                            )
+                        },
+                        // Gallery for letters using Char code A = Char(65)
+                        With(
+                            {
+                                AlphaGallery: ForAll(
+                                    NumberSequence,
+                                    {
+                                        Letter: Char(ThisRecord.Value + 64),
+                                        Number: 26 - (ThisRecord.Value) + 1
+                                    }
+                                )
+                            },
+                            If(
+                                cmp_AlphaGalleryVertical_v2.FilterNumbers,
+                                Table(
+                                    All,
+                                    Num,
+                                    AlphaGallery
+                                ),
+                                Table(
+                                    All,
+                                    AlphaGallery
+                                )
+                            )
+                        )
+                    )
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LoadingSpinner: =LoadingSpinner.None
+                  ShowNavigation: =true
+                  ShowScrollbar: =false
+                  TabIndex: =0
+                  TemplateFill: |-
+                    =If(
+                        cmp_AlphaGalleryVertical_v2.UseBandedRows,
+                        If(
+                            Mod(
+                                Value(ThisItem.Number),
+                                2
+                            ) = 0,
+                         cmp_AlphaGalleryVertical_v2.BandRowColor1,
+                          cmp_AlphaGalleryVertical_v2.BandRowColor2
+                        ),
+                         cmp_AlphaGalleryVertical_v2.BandRowColor2
+                    )
+                  TemplatePadding: =0
+                  TemplateSize: =Parent.Height / If(cmp_AlphaGalleryVertical_v2.FilterNumbers,28,27)
+                  Visible: =cmp_AlphaGalleryVertical_v2.OrientationIsVertical
+                  Width: =Parent.Width
+                Children:
+                  - btn_LetterVert:
+                      Control: Classic/Button
+                      Properties:
+                        BorderColor: =Self.Fill
+                        Color: =If(ThisItem.Letter = Coalesce(varSelectedLetter, "All"), cmp_AlphaGalleryVertical_v2.PrimaryColor,Color.Black)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: |-
+                          =With(
+                              {BandedRowsNotSelected: !cmp_AlphaGalleryVertical_v2.UseBandedRows},
+                              If(
+                                  varSelectedLetter = ThisItem.Letter,
+                                  Parent.Fill,
+                                  If(
+                                      BandedRowsNotSelected,
+                                      cmp_AlphaGalleryVertical_v2.GalleryFill,
+                                      If(
+                                          Mod(
+                                              ThisItem.Number,
+                                              2
+                                          ) = 0,
+                                          cmp_AlphaGalleryVertical_v2.BandRowColor1,
+                                          cmp_AlphaGalleryVertical_v2.BandRowColor2
+                                      )
+                                  )
+                              )
+                          )
+                        FocusedBorderColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
+                        FocusedBorderThickness: =2
+                        Font: =cmp_AlphaGalleryVertical_v2.FontStyle
+                        FontWeight: =If(ThisItem.Letter =varSelectedLetter,FontWeight.Semibold,FontWeight.Lighter)
+                        Height: =Parent.TemplateHeight
+                        HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                        HoverColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
+                        HoverFill: =Parent.Fill
+                        OnSelect: |-
+                          = Set(
+                                  varSelectedLetter,
+                                  ThisItem.Letter
+                              )
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        PressedBorderColor: =Self.Fill
+                        PressedColor: =Color.White
+                        PressedFill: =ColorFade(cmp_AlphaGalleryVertical_v2.PrimaryColor,70%)
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =cmp_AlphaGalleryVertical_v2.FontSize
+                        Text: =ThisItem.Letter
+                        Tooltip: =$"Select {ThisItem.Letter}"
+                        Width: =Parent.TemplateWidth
+            - galLettersHori:
+                Control: Gallery
+                Variant: Horizontal
+                Properties:
+                  AccessibleLabel: ="Contains Alphabet List to Select"
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
+                  Default: ={}
+                  DelayItemLoading: =false
+                  Fill: =cmp_AlphaGalleryVertical_v2.GalleryFill
+                  FillPortions: =0
+                  Height: =Parent.Height
+                  Items: |-
+                    =With(
+                        {
+                            Num: Table(
+                                {
+                                    Letter: Char(35),
+                                    Number: 35
+                                }
+                            ),
+                            All: Table(
+                                {
+                                    Letter: "All",
+                                    Number: 0
+                                }
+                            ),
+                            NumberSequence: Sequence(
+                                26,
+                                1,
+                                1
+                            )
+                        },
+                        // Gallery for letters using Char code A = Char(65)
+                        With(
+                            {
+                                AlphaGallery: ForAll(
+                                    NumberSequence,
+                                    {
+                                        Letter: Char(ThisRecord.Value + 64),
+                                        Number: 26 - (ThisRecord.Value) + 1
+                                    }
+                                )
+                            },
+                            If(
+                                cmp_AlphaGalleryVertical_v2.FilterNumbers,
+                                Table(
+                                    All,
+                                    Num,
+                                    AlphaGallery
+                                ),
+                                Table(
+                                    All,
+                                    AlphaGallery
+                                )
+                            )
+                        )
+                    )
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LoadingSpinner: =LoadingSpinner.None
+                  ShowNavigation: =true
+                  ShowScrollbar: =false
+                  TabIndex: =0
+                  TemplateFill: |-
+                    =If(
+                          cmp_AlphaGalleryVertical_v2.UseBandedRows,
+                        If(
+                            Mod(
+                                Value(ThisItem.Number),
+                                2
+                            ) = 0,
+                              cmp_AlphaGalleryVertical_v2.BandRowColor1,
+                             cmp_AlphaGalleryVertical_v2.BandRowColor2
+                        ),
+                         cmp_AlphaGalleryVertical_v2.BandRowColor2
+                    )
+                  TemplatePadding: =0
+                  TemplateSize: =Parent.Width / If(cmp_AlphaGalleryVertical_v2.FilterNumbers,28,27)
+                  Visible: =!cmp_AlphaGalleryVertical_v2.OrientationIsVertical
+                  Width: =Parent.Width
+                Children:
+                  - btn_LetterHori:
+                      Control: Classic/Button
+                      Properties:
+                        BorderColor: =Self.Fill
+                        Color: =If(ThisItem.Letter = varSelectedLetter, cmp_AlphaGalleryVertical_v2.PrimaryColor,Color.Black)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: |-
+                          =With(
+                              {BandedRowsNotSelected: !cmp_AlphaGalleryVertical_v2.UseBandedRows},
+                              If(
+                                  varSelectedLetter = ThisItem.Letter,
+                                  Parent.Fill,
+                                  If(
+                                      BandedRowsNotSelected,
+                                      cmp_AlphaGalleryVertical_v2.GalleryFill,
+                                      If(
+                                          Mod(
+                                              ThisItem.Number,
+                                              2
+                                          ) = 0,
+                                          cmp_AlphaGalleryVertical_v2.BandRowColor1,
+                                          cmp_AlphaGalleryVertical_v2.BandRowColor2
+                                      )
+                                  )
+                              )
+                          )
+                        FocusedBorderColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
+                        FocusedBorderThickness: =2
+                        Font: =cmp_AlphaGalleryVertical_v2.FontStyle
+                        FontWeight: =If(ThisItem.Letter =varSelectedLetter,FontWeight.Semibold,FontWeight.Lighter)
+                        Height: =Parent.TemplateHeight  - Rectangle4.Height
+                        HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                        HoverColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
+                        HoverFill: =Parent.Fill
+                        OnSelect: |-
+                          = Set(
+                                  varSelectedLetter,
+                                  ThisItem.Letter
+                              )
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        PressedBorderColor: =Self.Fill
+                        PressedColor: =Color.White
+                        PressedFill: =ColorFade(cmp_AlphaGalleryVertical_v2.PrimaryColor,70%)
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =cmp_AlphaGalleryVertical_v2.FontSize
+                        Text: =ThisItem.Letter
+                        Tooltip: =$"Select {ThisItem.Letter}"
+                        Width: =Parent.TemplateWidth
+                  - Rectangle4:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        DisabledFill: =RGBA(166, 166, 166, 1)
+                        DisplayMode: =DisplayMode.View
+                        Fill: =If(ThisItem.Letter= varSelectedLetter, cmp_AlphaGalleryVertical_v2.PrimaryColor,galLettersHori.Fill)
+                        FocusedBorderThickness: =4
+                        Height: =5
+                        OnSelect: =Select(Parent)
+                        Width: =Parent.TemplateWidth
+                        Y: =(Parent.TemplateHeight-Self.Height)
+      - rectangleSpacerHorizontal:
+          Control: Rectangle
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =Parent.BandRowColor1
+            Height: =Parent.Height
+            Width: =1
+            X: =Parent.Width-Self.Width

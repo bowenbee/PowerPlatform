@@ -1,0 +1,287 @@
+ComponentDefinitions:
+  cmp_Button_Primary:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      BorderRadius:
+        PropertyKind: Input
+        DisplayName: Border Radius
+        Description: A custom property
+        DataType: Number
+        Default: =20
+      ButtonText:
+        PropertyKind: Input
+        DisplayName: Button Text
+        Description: A custom property
+        DataType: Text
+        Default: ="Submit"
+      ButtonTheme:
+        PropertyKind: Input
+        DisplayName: Button Theme
+        Description: A custom property
+        DataType: Record
+        Default: |-
+          ={
+              Dark: {
+                  Fill: RGBA(
+                      0,
+                      0,
+                      0,
+                      0
+                  ),
+                  Color: RGBA(
+                      255,
+                      255,
+                      255,
+                      1
+                  ),
+                  Hover_Fill: RGBA(
+                      214,
+                      221,
+                      224,
+                      0.35
+                  ),
+                  Hover_Color: RGBA(
+                      255,
+                      255,
+                      255,
+                      1
+                  ),
+                  Pressed_Fill: RGBA(
+                      214,
+                      221,
+                      224,
+                      0.55
+                  ),
+                  Pressed_Color: RGBA(
+                      255,
+                      255,
+                      255,
+                      1
+                  ),
+                  Disabled_Fill: ColorFade(
+                      RGBA(
+                          161,
+                          159,
+                          157,
+                          1
+                      ),
+                      50%
+                  ),
+                  Disabled_Color: RGBA(
+                      161,
+                      159,
+                      157,
+                      1
+                  )
+              },
+              Light: {
+                  Fill: RGBA(
+                      0,
+                      0,
+                      0,
+                      0
+                  ),
+                  Color: RGBA(
+                      255,
+                      255,
+                      255,
+                      1
+                  ),
+                  Hover_Fill: RGBA(
+                      2,
+                      28,
+                      31,
+                      0.35
+                  ),
+                  Hover_Color: RGBA(
+                      255,
+                      255,
+                      255,
+                      1
+                  ),
+                  Pressed_Fill: RGBA(
+                     2,
+                      28,
+                      31,
+                      0.55
+                  ),
+                  Pressed_Color: RGBA(
+                      255,
+                      255,
+                      255,
+                      1
+                  ),
+                  Disabled_Fill: ColorFade(
+                      RGBA(
+                          161,
+                          159,
+                          157,
+                          1
+                      ),
+                      50%
+                  ),
+                  Disabled_Color: RGBA(
+                      161,
+                      159,
+                      157,
+                      1
+                  )
+              }
+          }
+      DarkModeOn:
+        PropertyKind: Output
+        DisplayName: Dark Mode On
+        Description: A custom property
+        DataType: Boolean
+      DisplayMode:
+        PropertyKind: Output
+        DisplayName: DisplayMode
+        Description: A custom property
+        DataType: Text
+      Font:
+        PropertyKind: Input
+        DisplayName: Font
+        Description: A custom property
+        DataType: Text
+        Default: =App.Theme.Font
+      FontSize:
+        PropertyKind: Input
+        DisplayName: FontSize
+        Description: A custom property
+        DataType: Number
+        Default: =15
+      HTMLValue:
+        PropertyKind: Input
+        DisplayName: HTML Value
+        Description: A custom property
+        DataType: Text
+        Default: |-
+          =If(
+              cmp_Button_Primary.DisplayMode = "edit",
+              $"<div style='
+              width: {cmp_Button_Primary.Width}px;
+              height: {cmp_Button_Primary.Height - 1}px;
+              border-radius: {cmp_Button_Primary.BorderRadius}px;
+              background: linear-gradient( 90deg, {cmp_Button_Primary.LeftColorHex} 0%,{cmp_Button_Primary.RightColorHex} 100%);
+              '></div>
+              ",
+              $"<div style='
+              width: {cmp_Button_Primary.Width}px;
+              height: {cmp_Button_Primary.Height - 1}px;
+              border-radius: {cmp_Button_Primary.BorderRadius}px;
+              background: #a19f9d;
+              '></div>
+              "
+          )
+      IconVisibleWidth:
+        PropertyKind: Input
+        DisplayName: Icon Visible Width
+        Description: A custom property
+        DataType: Number
+        Default: =100
+      IsDarkMode:
+        PropertyKind: Input
+        DisplayName: IsDarkMode
+        Description: A custom property
+        DataType: Boolean
+        Default: =true
+      LeftColorHex:
+        PropertyKind: Input
+        DisplayName: Left Color Hex
+        Description: A custom property
+        DataType: Text
+        Default: =If(cmp_Button_Primary.DarkModeOn,"#EDE1F4","#BC87FD")
+      Mode:
+        PropertyKind: InputFunction
+        DisplayName: Mode
+        Description: A custom property
+        DataType: Text
+        Default: =DisplayMode.Edit
+      OnSelect:
+        PropertyKind: Event
+        DisplayName: On Select
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      RightColorHex:
+        PropertyKind: Input
+        DisplayName: Right Color Hex
+        Description: A custom property
+        DataType: Text
+        Default: =If(cmp_Button_Primary.DarkModeOn,"#6D05E8","#40028D")
+      TabIndex:
+        PropertyKind: Input
+        DisplayName: Tab Index
+        Description: A custom property
+        DataType: Number
+        Default: =0
+      Tooltip:
+        PropertyKind: Input
+        DisplayName: Tooltip
+        Description: A custom property
+        DataType: Text
+        Default: ="This is a button"
+    Properties:
+      DarkModeOn: =cmp_Button_Primary.IsDarkMode
+      DisplayMode: =cmp_Button_Primary.Mode()
+      Height: =40
+      Width: =200
+    Children:
+      - HtmlText3:
+          Control: HtmlViewer
+          Properties:
+            Font: =Font.'Segoe UI'
+            Height: =Parent.Height
+            HtmlText: =cmp_Button_Primary.HTMLValue
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Width: =Parent.Width
+            X: =Min(0)
+            Y: =Min(0)
+      - svg_ButtonAdd:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Height: =Parent.Height
+            Image: ="data:image/svg+xml;utf8, "&EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='40px' height='40px' viewBox='0 0 20 20' fill='#FFFFFF' stroke='none' stroke-width='0' stroke-linecap='round' stroke-linejoin='round'><path d='M10 2.5c.28 0 .5.22.5.5v6.5H17a.5.5 0 0 1 0 1h-6.5V17a.5.5 0 0 1-1 0v-6.5H3a.5.5 0 0 1 0-1h6.5V3c0-.28.22-.5.5-.5Z'/></svg>")
+            PaddingBottom: =3
+            PaddingLeft: =3
+            PaddingRight: =3
+            PaddingTop: =3
+            Visible: =cmp_Button_Primary.Width <= cmp_Button_Primary.IconVisibleWidth
+            Width: =Parent.Width
+      - ButtonSelect:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.Dotted
+            BorderThickness: =0
+            Color: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Color,cmp_Button_Primary.ButtonTheme.Light.Color)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Disabled_Color,cmp_Button_Primary.ButtonTheme.Light.Disabled_Color)
+            DisabledFill: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Disabled_Fill,cmp_Button_Primary.ButtonTheme.Light.Disabled_Fill)
+            DisplayMode: =cmp_Button_Primary.DisplayMode
+            Fill: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Fill,cmp_Button_Primary.ButtonTheme.Light.Fill)
+            FocusedBorderColor: =ColorValue(cmp_Button_Primary.RightColorHex)
+            FocusedBorderThickness: =2
+            Font: =cmp_Button_Primary.Font
+            Height: =cmp_Button_Primary.Height
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Hover_Color,cmp_Button_Primary.ButtonTheme.Light.Hover_Color)
+            HoverFill: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Hover_Fill,cmp_Button_Primary.ButtonTheme.Light.Hover_Fill)
+            OnSelect: =cmp_Button_Primary.OnSelect()
+            PressedBorderColor: =Color.Transparent
+            PressedColor: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Pressed_Color,cmp_Button_Primary.ButtonTheme.Light.Pressed_Color)
+            PressedFill: =If(cmp_Button_Primary.DarkModeOn,cmp_Button_Primary.ButtonTheme.Dark.Pressed_Fill,cmp_Button_Primary.ButtonTheme.Light.Pressed_Fill)
+            RadiusBottomLeft: =cmp_Button_Primary.BorderRadius
+            RadiusBottomRight: =cmp_Button_Primary.BorderRadius
+            RadiusTopLeft: =cmp_Button_Primary.BorderRadius
+            RadiusTopRight: =cmp_Button_Primary.BorderRadius
+            Size: = cmp_Button_Primary.FontSize
+            TabIndex: =cmp_Button_Primary.TabIndex
+            Text: =If(cmp_Button_Primary.Width <=cmp_Button_Primary.IconVisibleWidth,Blank(),cmp_Button_Primary.ButtonText)
+            Tooltip: =cmp_Button_Primary.Tooltip
+            Width: =cmp_Button_Primary.Width

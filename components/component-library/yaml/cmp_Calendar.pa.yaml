@@ -1,0 +1,613 @@
+ComponentDefinitions:
+  cmp_Calendar:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      DateOutput:
+        PropertyKind: Output
+        DisplayName: DateOutput
+        Description: A custom property
+        DataType: Record
+      EnableMultiSelect:
+        PropertyKind: Input
+        DisplayName: EnableMultiSelect
+        Description: A custom property
+        RaiseOnReset: true
+        DataType: Boolean
+        Default: =false
+      EnableRangeSelect:
+        PropertyKind: Input
+        DisplayName: EnableRangeSelect
+        Description: A custom property
+        RaiseOnReset: true
+        DataType: Boolean
+        Default: =false
+      EndRangeDate:
+        PropertyKind: Output
+        DisplayName: EndRangeDate
+        Description: A custom property
+        DataType: DateAndTime
+      FontColor:
+        PropertyKind: Input
+        DisplayName: FontColor
+        Description: A custom property
+        DataType: Color
+        Default: =Color.White
+      FontName:
+        PropertyKind: Input
+        DisplayName: FontName
+        Description: A custom property
+        DataType: Text
+        Default: =Font.'Segoe UI'
+      FontSize:
+        PropertyKind: Input
+        DisplayName: FontSize
+        Description: A custom property
+        DataType: Number
+        Default: =16
+      MainColor:
+        PropertyKind: Input
+        DisplayName: MainColor
+        Description: A custom property
+        DataType: Color
+        Default: =RGBA(73, 130, 5, 1)
+      MultiDateOutputs:
+        PropertyKind: Output
+        DisplayName: MultiDateOutputs
+        Description: A custom property
+        DataType: Table
+      RangeDateOutputs:
+        PropertyKind: Output
+        DisplayName: RangeDateOutputs
+        Description: A custom property
+        DataType: Table
+      SecondaryColor:
+        PropertyKind: Input
+        DisplayName: SecondaryColor
+        Description: A custom property
+        DataType: Color
+        Default: =RGBA(230, 230, 230, 1)
+      ShowButtonBar:
+        PropertyKind: Input
+        DisplayName: ShowButtonBar
+        Description: A custom property
+        DataType: Boolean
+        Default: =true
+      StartRangeDate:
+        PropertyKind: Output
+        DisplayName: StartRangeDate
+        Description: A custom property
+        DataType: DateAndTime
+      StartWeekOnMonday:
+        PropertyKind: Input
+        DisplayName: StartWeekOnMonday
+        Description: A custom property
+        DataType: Boolean
+        Default: =false
+      ThirdColor:
+        PropertyKind: Input
+        DisplayName: ThirdColor
+        Description: A custom property
+        DataType: Color
+        Default: =RGBA(204, 204, 204, 1)
+    Properties:
+      DateOutput: |-
+        ={
+            FirstDateInCalendarMonth: Index(galCalendar.AllItems, 1).DateTime,
+            LastDateInCalendarMonth: Index(galCalendar.AllItems, 42).DateTime,
+            FirstDateInMonth: Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)),
+            LastDateInMonth: DateAdd(DateAdd(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)), 1, TimeUnit.Months), -1, TimeUnit.Seconds),
+            DateTime: varSelectedDateRecord.DateTime,
+            EndDateTime: varSelectedDateRecord.EndDateTime
+        }
+      EndRangeDate: =If(cmp_Calendar.EnableRangeSelect, varEndRangeDate.DateTime, Blank())
+      MultiDateOutputs: =colMultiDates
+      OnReset: |-
+        =Set(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1));
+        Set(varLastDayOfMonth, DateAdd(DateAdd(varFirstDayOfMonth, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
+        Set(varShowMonthGal, false);
+        Set(varSelectedDay, Today());
+        Set(varSelectedDateRecord, Blank());
+        Set(varSelectedYear, Year(Today()));
+        Set(varCounter, 0);
+        Set(varStartRangeDate, Blank());
+        Set(varEndRangeDate, Blank());
+        Clear(colMultiDates)
+      RangeDateOutputs: |-
+        =ForAll(
+            Sequence(DateDiff(varStartRangeDate.DateTime, varEndRangeDate.DateTime, TimeUnit.Days) + 1, 0, 1),
+            DateAdd(varStartRangeDate.DateTime, ThisRecord.Value, TimeUnit.Days)
+        )
+      StartRangeDate: =If(cmp_Calendar.EnableRangeSelect, varStartRangeDate.DateTime, Blank())
+    Children:
+      - con_Cal_Main:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =cmp_Calendar.SecondaryColor
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =6
+            PaddingBottom: =10
+            PaddingLeft: =10
+            PaddingRight: =10
+            PaddingTop: =10
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - con_Cal_Header:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =44
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =4
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - btn_Cal_PriorMonth:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Go to prior month"
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        Height: =40
+                        Icon: ="ChevronLeft"
+                        Layout: =ButtonLayout.IconOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =With(
+                              {D: Date(Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))), Month(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))) - 1, 1)},
+                              Set(varFirstDayOfMonth, D);
+                              Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
+                              Set(varSelectedDay, D);
+                              Set(varSelectedDateRecord, Blank());
+                              Set(varSelectedYear, Year(D));
+                              Set(varCounter, 0)
+                          )
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Tooltip: ="Go to prior month"
+                        Visible: =galCalendar.Visible
+                        Width: =40
+                  - btn_Cal_YearDown:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Go to prior year"
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        Height: =40
+                        Icon: ="ChevronLeft"
+                        Layout: =ButtonLayout.IconOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =Set(varCounter, varCounter - 1);
+                          Set(varSelectedYear, Year(DateAdd(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)), varCounter, TimeUnit.Years)))
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Tooltip: ="Go to prior year"
+                        Visible: =galMonths.Visible
+                        Width: =40
+                  - btn_Cal_Title:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Choose month and year"
+                        Align: =Align.Center
+                        Appearance: =ButtonAppearance.Transparent
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        Color: =RGBA(36, 36, 36, 1)
+                        FillPortions: =1
+                        Font: =cmp_Calendar.FontName
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =Set(varCounter, 0);
+                          Set(varSelectedYear, Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))));
+                          Set(varShowMonthGal, !Coalesce(varShowMonthGal, false))
+                        Size: =cmp_Calendar.FontSize
+                        Text: =If(galCalendar.Visible, Text(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)), "[$-en-US]mmmm yyyy"), Coalesce(varSelectedYear, Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)))))
+                        Tooltip: ="Choose month and year"
+                  - btn_Cal_YearUp:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Go to next year"
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        Height: =40
+                        Icon: ="ChevronRight"
+                        Layout: =ButtonLayout.IconOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =Set(varCounter, varCounter + 1);
+                          Set(varSelectedYear, Year(DateAdd(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)), varCounter, TimeUnit.Years)))
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Tooltip: ="Go to next year"
+                        Visible: =galMonths.Visible
+                        Width: =40
+                  - btn_Cal_NextMonth:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Go to next month"
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        Height: =40
+                        Icon: ="ChevronRight"
+                        Layout: =ButtonLayout.IconOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =With(
+                              {D: Date(Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))), Month(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))) + 1, 1)},
+                              Set(varFirstDayOfMonth, D);
+                              Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
+                              Set(varSelectedDay, D);
+                              Set(varSelectedDateRecord, Blank());
+                              Set(varSelectedYear, Year(D));
+                              Set(varCounter, 0)
+                          )
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Tooltip: ="Go to next month"
+                        Visible: =galCalendar.Visible
+                        Width: =40
+            - con_Cal_WeekDays:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =28
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Visible: =galCalendar.Visible
+                Children:
+                  - galWeekDays:
+                      Control: Gallery
+                      Variant: Horizontal
+                      Properties:
+                        DelayItemLoading: =false
+                        Items: |-
+                          =If(
+                              cmp_Calendar.StartWeekOnMonday,
+                              ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                              ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+                          )
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        LoadingSpinner: =LoadingSpinner.None
+                        ShowScrollbar: =false
+                        TemplatePadding: =0
+                        TemplateSize: =Self.Width / 7
+                      Children:
+                        - txt_Cal_WeekDay:
+                            Control: ModernText
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(110, 110, 110, 1)
+                              Font: =cmp_Calendar.FontName
+                              FontWeight: =FontWeight.Semibold
+                              Height: =Parent.TemplateHeight
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =cmp_Calendar.FontSize * .75
+                              Text: =ThisItem.Value
+                              Width: =Parent.TemplateWidth
+            - con_Cal_Calendar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - galCalendar:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        DelayItemLoading: =false
+                        Items: |-
+                          =With(
+                              {
+                                  BaseDate: Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)),
+                                  StartDay: If(cmp_Calendar.StartWeekOnMonday, StartOfWeek.Monday, StartOfWeek.Sunday)
+                              },
+                              ForAll(
+                                  Sequence(42) As S,
+                                  With(
+                                      {D: BaseDate + S.Value - 1 - Weekday(BaseDate, StartDay) + 1},
+                                      {
+                                          DateTime: D,
+                                          EndDateTime: DateAdd(D + 1, -1, TimeUnit.Seconds),
+                                          InMonth: Month(D) = Month(BaseDate),
+                                          IsToday: D = Today()
+                                      }
+                                  )
+                              )
+                          )
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        LoadingSpinner: =LoadingSpinner.None
+                        ShowScrollbar: =false
+                        TemplatePadding: =0
+                        TemplateSize: =Self.Height / 6
+                        Visible: =!Coalesce(varShowMonthGal, false)
+                        WrapCount: =7
+                      Children:
+                        - btn_Cal_Day:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: =Text(ThisItem.DateTime, "[$-en-US]dddd, mmmm d, yyyy")
+                              Appearance: |-
+                                =With({IsSel: Or(
+                                    cmp_Calendar.EnableMultiSelect && ThisItem.DateTime in colMultiDates.Value,
+                                    cmp_Calendar.EnableRangeSelect && (ThisItem.DateTime = varStartRangeDate.DateTime || ThisItem.DateTime = varEndRangeDate.DateTime),
+                                    !cmp_Calendar.EnableMultiSelect && !cmp_Calendar.EnableRangeSelect && ThisItem.DateTime = varSelectedDateRecord.DateTime
+                                ), InRange: cmp_Calendar.EnableRangeSelect && !IsBlank(varStartRangeDate) && !IsBlank(varEndRangeDate) && ThisItem.DateTime >= varStartRangeDate.DateTime && ThisItem.DateTime <= varEndRangeDate.DateTime}, If(IsSel, ButtonAppearance.Primary, InRange, ButtonAppearance.Secondary, ButtonAppearance.Transparent))
+                              BasePaletteColor: =cmp_Calendar.MainColor
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =0
+                              Color: |-
+                                =With({IsSel: Or(
+                                    cmp_Calendar.EnableMultiSelect && ThisItem.DateTime in colMultiDates.Value,
+                                    cmp_Calendar.EnableRangeSelect && (ThisItem.DateTime = varStartRangeDate.DateTime || ThisItem.DateTime = varEndRangeDate.DateTime),
+                                    !cmp_Calendar.EnableMultiSelect && !cmp_Calendar.EnableRangeSelect && ThisItem.DateTime = varSelectedDateRecord.DateTime
+                                ), InRange: cmp_Calendar.EnableRangeSelect && !IsBlank(varStartRangeDate) && !IsBlank(varEndRangeDate) && ThisItem.DateTime >= varStartRangeDate.DateTime && ThisItem.DateTime <= varEndRangeDate.DateTime}, If(IsSel, cmp_Calendar.FontColor, ThisItem.InMonth, RGBA(36, 36, 36, 1), RGBA(110, 110, 110, 1)))
+                              Font: =cmp_Calendar.FontName
+                              FontWeight: =If(ThisItem.IsToday, FontWeight.Bold, FontWeight.Normal)
+                              Height: =Min(Parent.TemplateWidth, Parent.TemplateHeight, 44) - 8
+                              Layout: =ButtonLayout.TextOnly
+                              OnSelect: |-
+                                =Set(varSelectedDay, ThisItem.DateTime);
+                                Set(varSelectedDateRecord, ThisItem);
+                                // Choose end date if range select is enabled
+                                If(
+                                    cmp_Calendar.EnableRangeSelect,
+                                    With(
+                                        {
+                                            RangeEnd: varEndRangeDate.DateTime,
+                                            RangeStart: varStartRangeDate.DateTime
+                                        },
+                                        If(
+                                            !IsBlank(RangeStart) && !IsBlank(RangeEnd),
+                                            Set(varEndRangeDate, Blank());
+                                            Set(varStartRangeDate, ThisItem),
+                                            varSelectedDateRecord.DateTime <= varStartRangeDate.DateTime,
+                                            Set(varEndRangeDate, varStartRangeDate);
+                                            Set(varStartRangeDate, varSelectedDateRecord),
+                                            IsBlank(RangeStart),
+                                            Set(varStartRangeDate, ThisItem),
+                                            varSelectedDateRecord.DateTime > RangeStart,
+                                            Set(varEndRangeDate, ThisItem),
+                                            Set(varStartRangeDate, Blank())
+                                        )
+                                    )
+                                );
+                                // Multi-select adds the date once
+                                If(
+                                    cmp_Calendar.EnableMultiSelect && !(ThisItem.DateTime in colMultiDates.Value),
+                                    Collect(colMultiDates, {Value: ThisItem.DateTime})
+                                )
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              RadiusBottomLeft: =Self.Height / 2
+                              RadiusBottomRight: =Self.Height / 2
+                              RadiusTopLeft: =Self.Height / 2
+                              RadiusTopRight: =Self.Height / 2
+                              Size: =cmp_Calendar.FontSize * .85
+                              Text: =Day(ThisItem.DateTime)
+                              Width: =Self.Height
+                              X: =(Parent.TemplateWidth - Self.Width) / 2
+                              Y: =(Parent.TemplateHeight - Self.Height) / 2
+                  - galMonths:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        DelayItemLoading: =false
+                        Items: =Sequence(12, 1, 1)
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        LoadingSpinner: =LoadingSpinner.None
+                        ShowScrollbar: =false
+                        TemplatePadding: =0
+                        TemplateSize: =Self.Height / 3
+                        Visible: =!galCalendar.Visible
+                        WrapCount: =4
+                      Children:
+                        - btn_Cal_Month:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: =Text(Date(2000, ThisItem.Value, 1), "[$-en-US]mmmm")
+                              Appearance: =If(ThisItem.Value = Month(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))) && Coalesce(varSelectedYear, Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)))) = Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))), ButtonAppearance.Primary, ButtonAppearance.Transparent)
+                              BasePaletteColor: =cmp_Calendar.MainColor
+                              Color: =If(ThisItem.Value = Month(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))) && Coalesce(varSelectedYear, Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)))) = Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))), cmp_Calendar.FontColor, RGBA(36, 36, 36, 1))
+                              Font: =cmp_Calendar.FontName
+                              Height: =Parent.TemplateHeight - 12
+                              Layout: =ButtonLayout.TextOnly
+                              OnSelect: |-
+                                =With(
+                                    {D: Date(Coalesce(varSelectedYear, Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)))), ThisItem.Value, 1)},
+                                    Set(varFirstDayOfMonth, D);
+                                    Set(varSelectedDateRecord, Blank());
+                                    Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
+                                    Set(varSelectedDay, D);
+                                    Set(varShowMonthGal, false)
+                                )
+                              RadiusBottomLeft: =Self.Height / 2
+                              RadiusBottomRight: =Self.Height / 2
+                              RadiusTopLeft: =Self.Height / 2
+                              RadiusTopRight: =Self.Height / 2
+                              Size: =cmp_Calendar.FontSize
+                              Text: =Text(Date(2000, ThisItem.Value, 1), "[$-en-US]mmm")
+                              Width: =Parent.TemplateWidth - 12
+                              X: =6
+                              Y: =6
+            - con_Cal_Actions:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =40
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Visible: =cmp_Calendar.ShowButtonBar && galCalendar.Visible
+                Children:
+                  - btn_Cal_PrevYear:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Prev Year"
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        FillPortions: =1
+                        Font: =cmp_Calendar.FontName
+                        Height: =Parent.Height
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =With(
+                              {D: Date(Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))), Month(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))) - 12, 1)},
+                              Set(varFirstDayOfMonth, D);
+                              Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
+                              Set(varSelectedDay, D);
+                              Set(varSelectedDateRecord, Blank());
+                              Set(varSelectedYear, Year(D));
+                              Set(varCounter, 0)
+                          )
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =cmp_Calendar.FontSize * .8
+                        Text: ="Prev Year"
+                  - btn_Cal_Today:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Today"
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        FillPortions: =1
+                        Font: =cmp_Calendar.FontName
+                        Height: =Parent.Height
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =With(
+                              {D: Date(Year(Today()), Month(Today()), 1)},
+                              Set(varFirstDayOfMonth, D);
+                              Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
+                              Set(varSelectedDay, Today());
+                              Set(varSelectedDateRecord, Blank());
+                              Set(varSelectedYear, Year(D));
+                              Set(varCounter, 0)
+                          )
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =cmp_Calendar.FontSize * .8
+                        Text: ="Today"
+                  - btn_Cal_NextYear:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Next Year"
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =cmp_Calendar.MainColor
+                        FillPortions: =1
+                        Font: =cmp_Calendar.FontName
+                        Height: =Parent.Height
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: |-
+                          =With(
+                              {D: Date(Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))), Month(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1))) + 12, 1)},
+                              Set(varFirstDayOfMonth, D);
+                              Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
+                              Set(varSelectedDay, D);
+                              Set(varSelectedDateRecord, Blank());
+                              Set(varSelectedYear, Year(D));
+                              Set(varCounter, 0)
+                          )
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =cmp_Calendar.FontSize * .8
+                        Text: ="Next Year"
