@@ -95,7 +95,7 @@ Result: Only tasks whose due dates fall within the currently selected week will 
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
 
-- [Week Of Picker (modern)](../component-library/yaml/cmp_Date_WeekOf_Modern.pa.yaml)
-- [Week Of Picker (classic)](../component-library/yaml/cmp_DateWeekOf_Classic.pa.yaml)
+- [Week Of Picker (modern)](cmp_Date_WeekOf_Modern.pa.yaml)
+- [Week Of Picker (classic)](cmp_DateWeekOf_Classic.pa.yaml)

@@ -8,4 +8,4 @@ All code is provided as-is with no warranty or support by the creator as outline
 
 ## Components
 
-Canvas app components live in [`components`](components/). The [component library](components/component-library/README.md) has copy-paste YAML and a screenshot for each component, so you can add one to your app without importing a file.
+Canvas app components live in [`components`](components/). Each one has its own folder with a README, a screenshot and copy-paste YAML, so you can add it to your app without importing a file. The [catalogue](components/README.md) lists them all.

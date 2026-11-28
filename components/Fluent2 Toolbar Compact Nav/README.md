@@ -12,6 +12,6 @@ This Canvas App Component is built using Power Fx code, uses a compact left navi
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
 
-- [Fluent 2 Nav Pane](../component-library/yaml/Fluent2NavPane.pa.yaml)
+- [Fluent 2 Nav Pane](Fluent2NavPane.pa.yaml)

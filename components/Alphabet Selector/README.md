@@ -37,6 +37,6 @@ The table below explains the various input properties you can customize in the c
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also available as YAML in the [component library](../component-library/README.md). Add a new component in Tree view > Components, select it, then paste:
+Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
 
-- [Alphabet Picker](../component-library/yaml/cmp_AlphaGalleryVertical_v2.pa.yaml)
+- [Alphabet Picker](cmp_AlphaGalleryVertical_v2.pa.yaml)
