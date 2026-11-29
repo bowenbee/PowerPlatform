@@ -1,5 +1,7 @@
 # Status Icons
 
+![Status Icons](assets/status_icons.png)
+
 Gallery of inline SVG status icons with labels: Pending, Approved, Rejected and Needs Revision.
 
 **Usage:** Copy an icon's Image formula into your own gallery, or change the Items table to your statuses.

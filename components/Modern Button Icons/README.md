@@ -1,5 +1,7 @@
 # Modern Button Icons
 
+![Modern Button Icons](assets/iconGalleryCheatSheet.png)
+
 ## Description
 
 This YAML configuration produces a gallery of the modern button icons for easier icon name reference and showcase

@@ -247,6 +247,7 @@ Snippets are ordinary controls, not components, so they paste straight onto a sc
       <p><a href="Screen%20Layouts/layout-two-column-sidebar.yaml"><strong>With sidebar</strong></a> · <a href="Screen%20Layouts/layout-two-column-nosidebar.yaml"><strong>Without sidebar</strong></a> · <a href="Screen%20Layouts/customSideBar.yaml"><strong>Sidebar screen</strong></a> · <a href="Screen%20Layouts/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
+      <a href="Status%20Icons/"><img src="Status%20Icons/assets/status_icons_card.png" alt="Screenshot of the Status Icons snippet" width="100%"></a>
       <h3><a href="Status%20Icons/">Status Icons</a></h3>
       <p>Gallery of inline SVG status icons with labels: Pending, Approved, Rejected and Needs Revision.</p>
       <p><sub><strong>Usage:</strong> Copy an icon's Image formula into your own gallery, or change the Items table to your statuses.</sub></p>
@@ -255,6 +256,7 @@ Snippets are ordinary controls, not components, so they paste straight onto a sc
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="Modern%20Button%20Icons/"><img src="Modern%20Button%20Icons/assets/iconGalleryCheatSheet_card.png" alt="Screenshot of the Modern Button Icons snippet" width="100%"></a>
       <h3><a href="Modern%20Button%20Icons/">Modern Button Icons</a></h3>
       <p>Cheat sheet gallery that shows every modern button icon with its name, for picking an Icon value quickly.</p>
       <p><sub><strong>Usage:</strong> Paste it into any app and browse. It is a reference, not something to ship.</sub></p>
