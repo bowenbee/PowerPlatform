@@ -1,3 +1,5 @@
+# Fluent 2 Modern Navigation
+
 ## Description
 
 This YAML configuration produces a gallery of the fluent 2 ui modern navigation control as a left navigation menu
@@ -8,7 +10,7 @@ The navigation is broken down by Buttons, Dividers, Dropdowns (for child items u
 1. Copy/Paste the yaml code into your PowerApp
 2. Change the galNavigation items to a table structure using the explantion below
 
-![Preview](Assets/Fluent2LeftNav.png)
+![Preview](assets/Fluent2LeftNav.png)
 
 Example Menu Schema:
 ```json
@@ -156,3 +158,14 @@ ClearCollect(
 ### References 
 
 https://www.youtube.com/watch?v=ahXuUEj9ZVI
+
+## Add it to your app
+
+**YAML:** [`fluent2-modern-nav.yaml`](fluent2-modern-nav.yaml)
+
+1. Open the YAML file, select all, and copy it. On GitHub, the **Copy raw file** button does this in one click.
+2. In Power Apps Studio, select the screen (or a container) in **Tree view** where the controls should go.
+3. Press **Ctrl+V**, or right-click and choose **Paste**. The first time, your browser asks for clipboard access; allow it.
+4. Rename the pasted controls if you like, then follow the usage notes above.
+
+All code is provided as-is under the repository's [MIT license](../../LICENSE). [Back to all components and snippets](../README.md)
