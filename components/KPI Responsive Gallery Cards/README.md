@@ -20,9 +20,9 @@ The table below explains the customizable input properties available in the comp
 | Show Icon             | Boolean | Shows or hides the SVG icons                            |
 | Card Template Height  | Number  | The gallery template height of each card                |
 
-### Intallation Details
+### Installation Details
 
-1. Download the msapp file and import the component file into your Canvas App or Global Component Library
+1. Add the component to your Canvas App or component library from the [YAML](#copy-paste-yaml) below
 2. If needed, change the Width property to Parent.Width and Height to Parent.Height
 3. Update the KPI Items property with data that matches the default schema  
 
@@ -30,6 +30,6 @@ The table below explains the customizable input properties available in the comp
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
+Component YAML can't be pasted straight onto a screen. In Power Apps Studio, open **Tree view > Components**, choose **+ New component**, select it, then press **Ctrl+V** with the YAML copied. See [all components](../README.md) for more detail:
 
 - [KPI Cards](cmp_KPI_Gallery_Cards.pa.yaml)

@@ -4,7 +4,7 @@
 
 The **Week Of Selector** is a Canvas App Component built using Power Fx. It determines the current “week of” (based on the week start date) and allows users to navigate forward or backward through weeks.
 
-Two downloadable versions are included:  
+Two versions are included:  
 - **Classic controls**  
 - **Modern controls** (recommended for improved theming and styling)
 
@@ -107,7 +107,7 @@ Result: Only tasks whose due dates fall within the currently selected week will 
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
+Component YAML can't be pasted straight onto a screen. In Power Apps Studio, open **Tree view > Components**, choose **+ New component**, select it, then press **Ctrl+V** with the YAML copied. See [all components](../README.md) for more detail:
 
 - [Week Of Picker (modern)](cmp_Date_WeekOf_Modern.pa.yaml)
 - [Week Of Picker (classic)](cmp_DateWeekOf_Classic.pa.yaml)

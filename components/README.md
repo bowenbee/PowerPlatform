@@ -18,9 +18,6 @@ Canvas app components written in Power Fx. Each one has its own folder with a RE
 
 Further down, [snippets](#snippets) are ready-made controls (galleries, navigation, screen layouts) rather than components. They paste straight onto a screen.
 
-> [!TIP]
-> Some folders also have a downloadable `.msapp` from an older write-up. The YAML is the most current version, so if the two ever differ, use the YAML.
-
 ## Use one in four steps
 
 Component YAML can't be pasted straight onto a screen. Add it as a new component first:
@@ -66,7 +63,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <h3><a href="Fluent2%20Toolbar%20Compact%20Nav/">Fluent 2 Nav Pane</a></h3>
       <p>Fluent 2 style left navigation pane as a component, with the current screen highlighted from App.ActiveScreen.</p>
       <p><sub><strong>Usage:</strong> Bind NavItems; each item carries the screen it navigates to.</sub></p>
-      <p><a href="Fluent2%20Toolbar%20Compact%20Nav/Fluent2NavPane.pa.yaml"><strong>YAML</strong></a> · <a href="Fluent2%20Toolbar%20Compact%20Nav/">Paste steps</a> · <a href="Fluent2%20Toolbar%20Compact%20Nav/"><code>.msapp</code> download</a></p>
+      <p><a href="Fluent2%20Toolbar%20Compact%20Nav/Fluent2NavPane.pa.yaml"><strong>YAML</strong></a> · <a href="Fluent2%20Toolbar%20Compact%20Nav/">Paste steps</a></p>
     </td>
   </tr>
 </table>
@@ -80,7 +77,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <h3><a href="Alphabet%20Selector/">Alphabet Picker</a></h3>
       <p>A-Z letter picker with 'All' and '#' entries. Vertical or horizontal layout, optional banded rows, and a SelectedLetter output.</p>
       <p><sub><strong>Usage:</strong> Read SelectedLetter to filter your data. Set OrientationIsVertical to switch layout.</sub></p>
-      <p><a href="Alphabet%20Selector/cmp_AlphaGalleryVertical_v2.pa.yaml"><strong>YAML</strong></a> · <a href="Alphabet%20Selector/">Paste steps</a> · <a href="Alphabet%20Selector/"><code>.msapp</code> download</a></p>
+      <p><a href="Alphabet%20Selector/cmp_AlphaGalleryVertical_v2.pa.yaml"><strong>YAML</strong></a> · <a href="Alphabet%20Selector/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="Calendar/"><img src="Calendar/assets/cmp_Calendar_card.png" alt="Screenshot of the Calendar component" width="100%"></a>
@@ -96,14 +93,14 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <h3><a href="WeekOfSelector/">Week Of Picker - Modern</a></h3>
       <p>Modern week picker with prior/next week navigation, configurable week start day and date format. Never allows an empty selection.</p>
       <p><sub><strong>Usage:</strong> Read DateOutputs for the selected week.</sub></p>
-      <p><a href="WeekOfSelector/cmp_Date_WeekOf_Modern.pa.yaml"><strong>YAML</strong></a> · <a href="WeekOfSelector/">Paste steps</a> · <a href="WeekOfSelector/"><code>.msapp</code> download</a></p>
+      <p><a href="WeekOfSelector/cmp_Date_WeekOf_Modern.pa.yaml"><strong>YAML</strong></a> · <a href="WeekOfSelector/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="WeekOfSelector/"><img src="WeekOfSelector/assets/cmp_DateWeekOf_Classic_card.png" alt="Screenshot of the Week Of Picker - Classic component" width="100%"></a>
       <h3><a href="WeekOfSelector/">Week Of Picker - Classic</a></h3>
       <p>Week-of picker built from classic controls: previous and next arrows, a week dropdown and a Reset link. Outputs the selected week as a record.</p>
       <p><sub><strong>Usage:</strong> Read DateOutput (WeekStart, WeekEnd, Title and more). The arrows, dropdown and Reset work on their own; WeekCounter optionally sets the starting week, in days. Set WeekStart, DateFormat and Theme to suit. For modern styling use Week Of Picker - Modern.</sub></p>
-      <p><a href="WeekOfSelector/cmp_DateWeekOf_Classic.pa.yaml"><strong>YAML</strong></a> · <a href="WeekOfSelector/">Paste steps</a> · <a href="WeekOfSelector/"><code>.msapp</code> download</a></p>
+      <p><a href="WeekOfSelector/cmp_DateWeekOf_Classic.pa.yaml"><strong>YAML</strong></a> · <a href="WeekOfSelector/">Paste steps</a></p>
     </td>
   </tr>
   <tr>
@@ -112,7 +109,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <h3><a href="YearMonthWeekOf/">Year, Month, Week Picker</a></h3>
       <p>Three cascading dropdowns (Year, Month, Week) to pick a week. Always has a selection, defaulting to the current week, and outputs the dates in the chosen week.</p>
       <p><sub><strong>Usage:</strong> Read SelectWeekOfDates for the days in the chosen week. Set StartingYear, EndingYear, DefaultYear, DefaultMonth and WeekStartDay. WeekTable lists every week in the chosen month.</sub></p>
-      <p><a href="YearMonthWeekOf/cmp_Date_Year_Month_WeekOf.pa.yaml"><strong>YAML</strong></a> · <a href="YearMonthWeekOf/">Paste steps</a> · <a href="YearMonthWeekOf/"><code>.msapp</code> download</a></p>
+      <p><a href="YearMonthWeekOf/cmp_Date_Year_Month_WeekOf.pa.yaml"><strong>YAML</strong></a> · <a href="YearMonthWeekOf/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="Sortable%20Gallery%20Header/"><img src="Sortable%20Gallery%20Header/assets/cmp_SortGalHeader_card.png" alt="Screenshot of the Sortable Gallery Header component" width="100%"></a>
@@ -149,7 +146,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <h3><a href="MessageBanner/">Message Banner</a></h3>
       <p>Full-width banner for warning, error, success and info messages, each with its own icon and colors.</p>
       <p><sub><strong>Usage:</strong> Set SelectedID to choose Warning (1), Error (2), Success (3) or Info (4).</sub></p>
-      <p><a href="MessageBanner/cmp_MessageBanner.pa.yaml"><strong>YAML</strong></a> · <a href="MessageBanner/">Paste steps</a> · <a href="MessageBanner/"><code>.msapp</code> download</a></p>
+      <p><a href="MessageBanner/cmp_MessageBanner.pa.yaml"><strong>YAML</strong></a> · <a href="MessageBanner/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="No%20Data%20Screen/"><img src="No%20Data%20Screen/assets/cmp_NoData_card.png" alt="Screenshot of the No Data Screen component" width="100%"></a>
@@ -165,14 +162,14 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <h3><a href="Progress%20Timeline/">Horizontal Progress Timeline - Modern</a></h3>
       <p>Horizontal stage timeline in the style of a Business Process Flow, with completed, active and upcoming states.</p>
       <p><sub><strong>Usage:</strong> Bind TableData to your stages and set ActiveStage.</sub></p>
-      <p><a href="Progress%20Timeline/cmp_HorizontalProgressTimeline_Modern.pa.yaml"><strong>YAML</strong></a> · <a href="Progress%20Timeline/">Paste steps</a> · <a href="Progress%20Timeline/"><code>.msapp</code> download</a></p>
+      <p><a href="Progress%20Timeline/cmp_HorizontalProgressTimeline_Modern.pa.yaml"><strong>YAML</strong></a> · <a href="Progress%20Timeline/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="Progress%20Timeline/"><img src="Progress%20Timeline/assets/cmp_VerticalProgressTimeline_Modern_card.png" alt="Screenshot of the Vertical Progress Timeline - Modern component" width="100%"></a>
       <h3><a href="Progress%20Timeline/">Vertical Progress Timeline - Modern</a></h3>
       <p>Vertical stage timeline with completed, active and upcoming states and optional descending order.</p>
       <p><sub><strong>Usage:</strong> Bind TableData to your stages, set ActiveStage, and use SortDescending to reverse the order.</sub></p>
-      <p><a href="Progress%20Timeline/cmp_VerticalProgressTimeline_Modern.pa.yaml"><strong>YAML</strong></a> · <a href="Progress%20Timeline/">Paste steps</a> · <a href="Progress%20Timeline/"><code>.msapp</code> download</a></p>
+      <p><a href="Progress%20Timeline/cmp_VerticalProgressTimeline_Modern.pa.yaml"><strong>YAML</strong></a> · <a href="Progress%20Timeline/">Paste steps</a></p>
     </td>
   </tr>
   <tr>
@@ -185,8 +182,9 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
     </td>
     <td width="50%" valign="top">
       <h3><a href="Fluent2PopUp/">Fluent 2 Pop-up</a></h3>
-      <p>Pop-up dialog styled on Fluent 2 design principles. Available as a <code>.msapp</code> download only for now.</p>
-      <p><a href="Fluent2PopUp/"><code>.msapp</code> download</a></p>
+      <p>Pop-up dialog styled on Fluent 2 design principles.</p>
+      <p><sub><strong>Usage:</strong> Set Visible to Self.DialogVisible, and call SetVisibility() to show or hide it.</sub></p>
+      <p><a href="Fluent2PopUp/cmp_Fluent2Dialog.pa.yaml"><strong>YAML</strong></a> · <a href="Fluent2PopUp/">Paste steps</a></p>
     </td>
   </tr>
 </table>
@@ -200,7 +198,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <h3><a href="KPI%20Responsive%20Gallery%20Cards/">KPI Cards</a></h3>
       <p>Responsive gallery of KPI cards with a gradient value, title and optional icon on a soft shadowed background. Up to 4 cards per row depending on width.</p>
       <p><sub><strong>Usage:</strong> Bind KPIItems (ID, Title, Value, Icon). Use CardTemplateHeight, ShowIcon, TitleFontSize, ValueFontSize and ColorTheme to style it. Width and Height default to the app size; resize the component as needed. Display only: it has no select event.</sub></p>
-      <p><a href="KPI%20Responsive%20Gallery%20Cards/cmp_KPI_Gallery_Cards.pa.yaml"><strong>YAML</strong></a> · <a href="KPI%20Responsive%20Gallery%20Cards/">Paste steps</a> · <a href="KPI%20Responsive%20Gallery%20Cards/"><code>.msapp</code> download</a></p>
+      <p><a href="KPI%20Responsive%20Gallery%20Cards/cmp_KPI_Gallery_Cards.pa.yaml"><strong>YAML</strong></a> · <a href="KPI%20Responsive%20Gallery%20Cards/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="KPI%20Action%20Card/"><img src="KPI%20Action%20Card/assets/cmp_CardKPITile_card.png" alt="Screenshot of the KPI Action Card component" width="100%"></a>
@@ -274,7 +272,7 @@ Snippets are ordinary controls, not components, so they paste straight onto a sc
 | [Calendar](Calendar/) | Pickers and inputs | `cmp_Calendar` | [YAML](Calendar/cmp_Calendar.pa.yaml) |
 | [Fluent 2 Modern Navigation](Fluent2%20Modern%20Nav/) | Snippets |  | [YAML](Fluent2%20Modern%20Nav/fluent2-modern-nav.yaml) |
 | [Fluent 2 Nav Pane](Fluent2%20Toolbar%20Compact%20Nav/) | Navigation and layout | `Fluent2NavPane` | [YAML](Fluent2%20Toolbar%20Compact%20Nav/Fluent2NavPane.pa.yaml) |
-| [Fluent 2 Pop-up](Fluent2PopUp/) | Status and feedback |  | [`.msapp` download](Fluent2PopUp/) |
+| [Fluent 2 Pop-up](Fluent2PopUp/) | Status and feedback | `cmp_Fluent2Dialog` | [YAML](Fluent2PopUp/cmp_Fluent2Dialog.pa.yaml) |
 | [Greeting](Greeting/) | Status and feedback | `cmp_Greeting` | [YAML](Greeting/cmp_Greeting.pa.yaml) |
 | [Horizontal Progress Timeline - Modern](Progress%20Timeline/) | Status and feedback | `cmp_HorizontalProgressTimeline_Modern` | [YAML](Progress%20Timeline/cmp_HorizontalProgressTimeline_Modern.pa.yaml) |
 | [KPI Action Card](KPI%20Action%20Card/) | KPIs and cards | `cmp_CardKPITile` | [YAML](KPI%20Action%20Card/cmp_CardKPITile.pa.yaml) |
