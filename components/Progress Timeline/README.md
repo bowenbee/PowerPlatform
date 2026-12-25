@@ -30,7 +30,11 @@ These are the properties of the copy-paste YAML versions (`cmp_HorizontalProgres
 The YAML versions have no events or outputs. Move between stages with your own buttons, as below.
 
 > [!NOTE]
-> The [blog post](https://powerrightsolutions.com/creating-a-process-bar-component-in-canvas-apps/) describes an earlier version with OnNextStage and OnPriorStage events. These versions don't have them; the buttons below do the same job.
+> The [blog post](https://powerrightsolutions.com/creating-a-process-bar-component-in-canvas-apps/) was written for an earlier version. If you are following it:
+>
+> - **OnNextStage** and **OnPriorStage** are gone. Use your own Next and Previous buttons, as in [step 4](#4-add-next-and-previous-buttons).
+> - **Active Stage Number** is now **Active Stage**, which takes the stage row: `LookUp(colStages, Stage = varCurrentStage)`.
+> - **StageOutput** is gone. Read the current stage from your variable instead, for example `LookUp(colStages, Stage = varCurrentStage).Title` for a status label or a Patch.
 
 # How to Use
 
