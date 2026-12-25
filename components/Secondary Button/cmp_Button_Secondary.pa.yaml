@@ -152,11 +152,7 @@ ComponentDefinitions:
                   W: cmp_Button_Secondary.Width,
                   H: cmp_Button_Secondary.Height,
                   R: Min(cmp_Button_Secondary.BorderRadius, cmp_Button_Secondary.Height / 2) - 1.5,
-                  Stroke: If(
-                      cmp_Button_Secondary.DisplayMode = "edit",
-                      "url(#btnGradient)",
-                      "#a19f9d"
-                  )
+                  Stroke: "url(#btnGradient)"
               },
               $"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{H}' style='display:block'>
               <defs><linearGradient id='btnGradient' x1='0%' y1='0%' x2='100%' y2='0%'>
@@ -224,7 +220,15 @@ ComponentDefinitions:
           Control: Image
           Properties:
             Height: =Parent.Height
-            Image: ="data:image/svg+xml;utf8," & EncodeUrl(cmp_Button_Secondary.HTMLValue)
+            Image: |-
+              =// HTMLValue sets the enabled ring. When the button isn't in Edit mode, draw the ring in grey instead
+              "data:image/svg+xml;utf8," & EncodeUrl(
+                  If(
+                      cmp_Button_Secondary.Mode() = DisplayMode.Edit,
+                      cmp_Button_Secondary.HTMLValue,
+                      Substitute(cmp_Button_Secondary.HTMLValue, "url(#btnGradient)", "#a19f9d")
+                  )
+              )
             ImagePosition: =ImagePosition.Stretch
             Width: =Parent.Width
       - svg_ButtonAdd_1:
@@ -232,7 +236,7 @@ ComponentDefinitions:
           Properties:
             BorderColor: =RGBA(0, 0, 0, 1)
             Height: =Parent.Height
-            Image: ="data:image/svg+xml;utf8, "&EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='40px' height='40px' viewBox='0 0 20 20' fill='#000000' stroke='none' stroke-width='0' stroke-linecap='round' stroke-linejoin='round'><path d='M10 2.5c.28 0 .5.22.5.5v6.5H17a.5.5 0 0 1 0 1h-6.5V17a.5.5 0 0 1-1 0v-6.5H3a.5.5 0 0 1 0-1h6.5V3c0-.28.22-.5.5-.5Z'/></svg>")
+            Image: ="data:image/svg+xml;utf8, "&EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='40px' height='40px' viewBox='0 0 20 20' fill='" & If(cmp_Button_Secondary.IsDarkMode, "#FFFFFF", "#000000") & "' stroke='none' stroke-width='0' stroke-linecap='round' stroke-linejoin='round'><path d='M10 2.5c.28 0 .5.22.5.5v6.5H17a.5.5 0 0 1 0 1h-6.5V17a.5.5 0 0 1-1 0v-6.5H3a.5.5 0 0 1 0-1h6.5V3c0-.28.22-.5.5-.5Z'/></svg>")
             PaddingBottom: =3
             PaddingLeft: =3
             PaddingRight: =3
@@ -250,34 +254,34 @@ ComponentDefinitions:
                   cmp_Button_Secondary.Width <= cmp_Button_Secondary.IconVisibleWidth,
                   Color.Transparent,
                   If(
-                      cmp_Button_Secondary.DarkModeOn,
+                      cmp_Button_Secondary.IsDarkMode,
                       cmp_Button_Secondary.ButtonTheme.Dark.Color,
                       cmp_Button_Secondary.ButtonTheme.Light.Color
                   )
               )
             DisabledBorderColor: =RGBA(0, 0, 0, 0)
-            DisabledColor: =If(cmp_Button_Secondary.DarkModeOn,cmp_Button_Secondary.ButtonTheme.Dark.Disabled_Color,cmp_Button_Secondary.ButtonTheme.Light.Disabled_Color)
-            DisabledFill: =If(cmp_Button_Secondary.DarkModeOn,cmp_Button_Secondary.ButtonTheme.Dark.Disabled_Fill,cmp_Button_Secondary.ButtonTheme.Light.Disabled_Fill)
-            DisplayMode: =cmp_Button_Secondary.DisplayMode
+            DisabledColor: =If(cmp_Button_Secondary.Width <= cmp_Button_Secondary.IconVisibleWidth, Color.Transparent, If(cmp_Button_Secondary.IsDarkMode,cmp_Button_Secondary.ButtonTheme.Dark.Disabled_Color,cmp_Button_Secondary.ButtonTheme.Light.Disabled_Color))
+            DisabledFill: =If(cmp_Button_Secondary.IsDarkMode,cmp_Button_Secondary.ButtonTheme.Dark.Disabled_Fill,cmp_Button_Secondary.ButtonTheme.Light.Disabled_Fill)
+            DisplayMode: =cmp_Button_Secondary.Mode()
             Fill: =Color.Transparent
             FocusedBorderColor: =ColorValue(cmp_Button_Secondary.RightColorHex)
             FocusedBorderThickness: =2
             Font: =cmp_Button_Secondary.Font
             Height: =cmp_Button_Secondary.Height-6
             HoverBorderColor: =RGBA(0, 0, 0, 0)
-            HoverColor: =If(cmp_Button_Secondary.DarkModeOn,cmp_Button_Secondary.ButtonTheme.Dark.Hover_Color,cmp_Button_Secondary.ButtonTheme.Light.Hover_Color)
-            HoverFill: =If(cmp_Button_Secondary.DarkModeOn,cmp_Button_Secondary.ButtonTheme.Dark.Hover_Fill,cmp_Button_Secondary.ButtonTheme.Light.Hover_Fill)
+            HoverColor: =If(cmp_Button_Secondary.Width <= cmp_Button_Secondary.IconVisibleWidth, Color.Transparent, If(cmp_Button_Secondary.IsDarkMode,cmp_Button_Secondary.ButtonTheme.Dark.Hover_Color,cmp_Button_Secondary.ButtonTheme.Light.Hover_Color))
+            HoverFill: =If(cmp_Button_Secondary.IsDarkMode,cmp_Button_Secondary.ButtonTheme.Dark.Hover_Fill,cmp_Button_Secondary.ButtonTheme.Light.Hover_Fill)
             OnSelect: =cmp_Button_Secondary.OnSelect()
             PressedBorderColor: =Color.Transparent
-            PressedColor: =If(cmp_Button_Secondary.DarkModeOn,cmp_Button_Secondary.ButtonTheme.Dark.Pressed_Color,cmp_Button_Secondary.ButtonTheme.Light.Pressed_Color)
-            PressedFill: =If(cmp_Button_Secondary.DarkModeOn,cmp_Button_Secondary.ButtonTheme.Dark.Pressed_Fill,cmp_Button_Secondary.ButtonTheme.Light.Pressed_Fill)
+            PressedColor: =If(cmp_Button_Secondary.Width <= cmp_Button_Secondary.IconVisibleWidth, Color.Transparent, If(cmp_Button_Secondary.IsDarkMode,cmp_Button_Secondary.ButtonTheme.Dark.Pressed_Color,cmp_Button_Secondary.ButtonTheme.Light.Pressed_Color))
+            PressedFill: =If(cmp_Button_Secondary.IsDarkMode,cmp_Button_Secondary.ButtonTheme.Dark.Pressed_Fill,cmp_Button_Secondary.ButtonTheme.Light.Pressed_Fill)
             RadiusBottomLeft: =cmp_Button_Secondary.BorderRadius
             RadiusBottomRight: =cmp_Button_Secondary.BorderRadius
             RadiusTopLeft: =cmp_Button_Secondary.BorderRadius
             RadiusTopRight: =cmp_Button_Secondary.BorderRadius
             Size: = cmp_Button_Secondary.FontSize
             TabIndex: =cmp_Button_Secondary.TabIndex
-            Text: =If(cmp_Button_Secondary.Width <=cmp_Button_Secondary.IconVisibleWidth,Blank(),cmp_Button_Secondary.ButtonText)
+            Text: =cmp_Button_Secondary.ButtonText
             Tooltip: =cmp_Button_Secondary.Tooltip
             Width: =cmp_Button_Secondary.Width-6
             X: =(Parent.Width -Self.Width)/2
