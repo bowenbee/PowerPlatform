@@ -114,8 +114,17 @@ ComponentDefinitions:
         Set(varEndRangeDate, Blank());
         Clear(colMultiDates)
       RangeDateOutputs: |-
-        =ForAll(
-            Sequence(DateDiff(varStartRangeDate.DateTime, varEndRangeDate.DateTime, TimeUnit.Days) + 1, 0, 1),
+        =// Empty until both ends of the range are picked
+        ForAll(
+            Sequence(
+                If(
+                    cmp_Calendar.EnableRangeSelect && !IsBlank(varStartRangeDate.DateTime) && !IsBlank(varEndRangeDate.DateTime),
+                    Max(DateDiff(varStartRangeDate.DateTime, varEndRangeDate.DateTime, TimeUnit.Days) + 1, 0),
+                    0
+                ),
+                0,
+                1
+            ),
             DateAdd(varStartRangeDate.DateTime, ThisRecord.Value, TimeUnit.Days)
         )
       StartRangeDate: =If(cmp_Calendar.EnableRangeSelect, varStartRangeDate.DateTime, Blank())
@@ -178,7 +187,6 @@ ComponentDefinitions:
                               Set(varFirstDayOfMonth, D);
                               Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
                               Set(varSelectedDay, D);
-                              Set(varSelectedDateRecord, Blank());
                               Set(varSelectedYear, Year(D));
                               Set(varCounter, 0)
                           )
@@ -278,7 +286,6 @@ ComponentDefinitions:
                               Set(varFirstDayOfMonth, D);
                               Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
                               Set(varSelectedDay, D);
-                              Set(varSelectedDateRecord, Blank());
                               Set(varSelectedYear, Year(D));
                               Set(varCounter, 0)
                           )
@@ -440,10 +447,14 @@ ComponentDefinitions:
                                         )
                                     )
                                 );
-                                // Multi-select adds the date once
+                                // Multi-select: tap to add a date, tap again to remove it
                                 If(
-                                    cmp_Calendar.EnableMultiSelect && !(ThisItem.DateTime in colMultiDates.Value),
-                                    Collect(colMultiDates, {Value: ThisItem.DateTime})
+                                    cmp_Calendar.EnableMultiSelect,
+                                    If(
+                                        ThisItem.DateTime in colMultiDates.Value,
+                                        RemoveIf(colMultiDates, Value = ThisItem.DateTime),
+                                        Collect(colMultiDates, {Value: ThisItem.DateTime})
+                                    )
                                 )
                               PaddingBottom: =0
                               PaddingLeft: =0
@@ -489,7 +500,6 @@ ComponentDefinitions:
                                 =With(
                                     {D: Date(Coalesce(varSelectedYear, Year(Coalesce(varFirstDayOfMonth, Date(Year(Today()), Month(Today()), 1)))), ThisItem.Value, 1)},
                                     Set(varFirstDayOfMonth, D);
-                                    Set(varSelectedDateRecord, Blank());
                                     Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
                                     Set(varSelectedDay, D);
                                     Set(varShowMonthGal, false)
@@ -542,7 +552,6 @@ ComponentDefinitions:
                               Set(varFirstDayOfMonth, D);
                               Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
                               Set(varSelectedDay, D);
-                              Set(varSelectedDateRecord, Blank());
                               Set(varSelectedYear, Year(D));
                               Set(varCounter, 0)
                           )
@@ -571,7 +580,6 @@ ComponentDefinitions:
                               Set(varFirstDayOfMonth, D);
                               Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
                               Set(varSelectedDay, Today());
-                              Set(varSelectedDateRecord, Blank());
                               Set(varSelectedYear, Year(D));
                               Set(varCounter, 0)
                           )
@@ -601,7 +609,6 @@ ComponentDefinitions:
                               Set(varFirstDayOfMonth, D);
                               Set(varLastDayOfMonth, DateAdd(DateAdd(D, 1, TimeUnit.Months), -1, TimeUnit.Seconds));
                               Set(varSelectedDay, D);
-                              Set(varSelectedDateRecord, Blank());
                               Set(varSelectedYear, Year(D));
                               Set(varCounter, 0)
                           )

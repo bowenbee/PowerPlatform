@@ -4,7 +4,7 @@
 
 Modern month calendar with a month/year picker. Supports single, multi-date and range selection, week start on Sunday or Monday, and a Today button.
 
-**Usage:** Outputs: DateOutput, MultiDateOutputs, StartRangeDate, EndRangeDate, RangeDateOutputs. Today is shown in bold but is only selected when the user taps it.
+**Usage:** Outputs: DateOutput, MultiDateOutputs, StartRangeDate, EndRangeDate, RangeDateOutputs. Today is shown in bold but is only selected when the user taps it. In multi-date mode, tapping a selected date again removes it. The selected date stays selected when the user changes month or year. RangeDateOutputs is empty until both ends of the range are picked.
 
 ## Add it to your app
 

@@ -239,10 +239,16 @@ ComponentDefinitions:
                           =// Generate all ISO weeks for the selected year (or current year if none selected)
                           With(
                               {
-                                  SelectedYear: If(
-                                      !IsBlank(varSelectedWeekOf),
-                                      Year(varSelectedWeekOf),
-                                      Year(Today())
+                                  // Use the year of the week's start date, so a week that began in December (e.g. Jan 1-3) is still listed
+                                  SelectedYear: Year(
+                                      Coalesce(
+                                          varSelectedWeekOf,
+                                          DateAdd(
+                                              Today(),
+                                              -1 * (Weekday(Today(), cmp_Date_WeekOf_Modern.WeekStartDay) - 1),
+                                              TimeUnit.Days
+                                          )
+                                      )
                                   ),
                                   WeekStartDay: cmp_Date_WeekOf_Modern.WeekStartDay,
                                   DateFormat: cmp_Date_WeekOf_Modern.DateFormat

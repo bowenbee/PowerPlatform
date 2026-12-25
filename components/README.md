@@ -86,7 +86,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <a href="Calendar/"><img src="Calendar/assets/cmp_Calendar_card.png" alt="Screenshot of the Calendar component" width="100%"></a>
       <h3><a href="Calendar/">Calendar</a></h3>
       <p>Modern month calendar with a month/year picker. Supports single, multi-date and range selection, week start on Sunday or Monday, and a Today button.</p>
-      <p><sub><strong>Usage:</strong> Outputs: DateOutput, MultiDateOutputs, StartRangeDate, EndRangeDate, RangeDateOutputs. Today is shown in bold but is only selected when the user taps it.</sub></p>
+      <p><sub><strong>Usage:</strong> Outputs: DateOutput, MultiDateOutputs, StartRangeDate, EndRangeDate, RangeDateOutputs. Today is shown in bold but is only selected when the user taps it. In multi-date mode, tap a date again to remove it.</sub></p>
       <p><a href="Calendar/cmp_Calendar.pa.yaml"><strong>YAML</strong></a> · <a href="Calendar/">Paste steps</a></p>
     </td>
   </tr>
