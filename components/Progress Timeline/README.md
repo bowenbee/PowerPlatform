@@ -29,6 +29,9 @@ These are the properties of the copy-paste YAML versions (`cmp_HorizontalProgres
 
 The YAML versions have no events or outputs. Move between stages with your own buttons, as below.
 
+> [!NOTE]
+> The [blog post](https://powerrightsolutions.com/creating-a-process-bar-component-in-canvas-apps/) describes an earlier version with OnNextStage and OnPriorStage events. These versions don't have them; the buttons below do the same job.
+
 # How to Use
 
 ## 1. Create the stages and the current stage variable
