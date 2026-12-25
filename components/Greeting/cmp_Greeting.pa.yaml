@@ -9,22 +9,21 @@ ComponentDefinitions:
         Description: A custom property
         DataType: Record
         Default: |-
-          =    {
-                  colorPrimary: If(
-                      Hour(Now()) >= 6 && Hour(Now()) < 12,
-                      "#FF8C00", // Morning color
-                      Hour(Now()) >= 12 && Hour(Now()) < 18,
-                      "#ff0080", // Afternoon color
-                      "#8983f7"  // Night color
-                  ),
-                  colorSecondary: If(
-                      Hour(Now()) >= 6 && Hour(Now()) < 12,
-                      "#F7C567", // Morning color
-                      Hour(Now()) >= 12 && Hour(Now()) < 18,
-                      "#FF8C00", // Afternoon color
-                      "#8FB1FB"  // Night color
-                  )
-              }
+          =// Follows TimeOfDay, so overriding TimeOfDay also changes the colors
+          {
+              colorPrimary: Switch(
+                  cmp_Greeting.TimeOfDay,
+                  "Morning", "#FF8C00",
+                  "Afternoon", "#ff0080",
+                  "#8983f7"  // Evening color
+              ),
+              colorSecondary: Switch(
+                  cmp_Greeting.TimeOfDay,
+                  "Morning", "#F7C567",
+                  "Afternoon", "#FF8C00",
+                  "#8FB1FB"  // Evening color
+              )
+          }
       FontSize:
         PropertyKind: Input
         DisplayName: Font Size

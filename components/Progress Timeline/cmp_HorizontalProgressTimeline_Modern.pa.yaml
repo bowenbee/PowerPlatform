@@ -116,7 +116,7 @@ ComponentDefinitions:
           )
     Properties:
       Height: =60
-      Width: =App.Height
+      Width: =App.Width
     Children:
       - con_Hori_Progress_Main_2:
           Control: GroupContainer

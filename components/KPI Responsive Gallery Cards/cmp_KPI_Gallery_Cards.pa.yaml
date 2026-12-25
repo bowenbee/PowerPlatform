@@ -146,7 +146,7 @@ ComponentDefinitions:
             TemplatePadding: =20
             TemplateSize: =cmp_KPI_Gallery_Cards.CardTemplateHeight
             Width: =Parent.Width
-            WrapCount: =Min( RoundDown(Self.Width / 350, 0),4)
+            WrapCount: =Max(1, Min(RoundDown(Self.Width / 350, 0), 4))
             X: =Min(0)
             Y: =Min(0)
           Children:
