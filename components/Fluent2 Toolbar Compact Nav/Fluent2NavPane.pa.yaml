@@ -38,6 +38,12 @@ ComponentDefinitions:
                   ItemScreen: App.ActiveScreen
               }
           )
+      SelectedItemKey:
+        PropertyKind: Input
+        DisplayName: Selected Item Key
+        Description: ItemKey of the item to highlight. Use it when several items share a screen, because each screen has its own copy of the pane and can't see a click made on another screen. If blank, the pane highlights the item clicked in this copy, or else the first item for the current screen
+        DataType: Text
+        Default: =""
     Properties:
       Height: =App.Height
       Width: =58
@@ -87,7 +93,17 @@ ComponentDefinitions:
                             Variant: ManualLayout
                             Properties:
                               DropShadow: =DropShadow.None
-                              Fill: =If(ThisItem.ItemKey = varSelectedNavigationItem.ItemKey,App.Theme.Colors.Primary,Color.Transparent)
+                              Fill: |-
+                                =// Highlight one item for the current screen: SelectedItemKey if set, else the item clicked in this copy of the pane, else the first item for the screen
+                                If(
+                                    ThisItem.ItemScreen = App.ActiveScreen && ThisItem.ItemKey = Coalesce(
+                                        LookUp(Fluent2NavPane.NavItems, ItemScreen = App.ActiveScreen && ItemKey = Fluent2NavPane.SelectedItemKey).ItemKey,
+                                        LookUp(Fluent2NavPane.NavItems, ItemScreen = App.ActiveScreen && ItemKey = varSelectedNavigationItem.ItemKey).ItemKey,
+                                        LookUp(Fluent2NavPane.NavItems, ItemScreen = App.ActiveScreen).ItemKey
+                                    ),
+                                    App.Theme.Colors.Primary,
+                                    Color.Transparent
+                                )
                               FillPortions: =0
                               Height: =200
                               LayoutMaxHeight: =

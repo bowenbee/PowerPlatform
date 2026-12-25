@@ -175,13 +175,13 @@ ComponentDefinitions:
                       Control: Classic/Button
                       Properties:
                         BorderColor: =Self.Fill
-                        Color: =If(ThisItem.Letter = Coalesce(varSelectedLetter, "All"), cmp_AlphaGalleryVertical_v2.PrimaryColor,Color.Black)
+                        Color: =If(ThisItem.Letter = cmp_AlphaGalleryVertical_v2.SelectedLetter, cmp_AlphaGalleryVertical_v2.PrimaryColor,Color.Black)
                         DisabledBorderColor: =RGBA(166, 166, 166, 1)
                         Fill: |-
                           =With(
                               {BandedRowsNotSelected: !cmp_AlphaGalleryVertical_v2.UseBandedRows},
                               If(
-                                  varSelectedLetter = ThisItem.Letter,
+                                  cmp_AlphaGalleryVertical_v2.SelectedLetter = ThisItem.Letter,
                                   Parent.Fill,
                                   If(
                                       BandedRowsNotSelected,
@@ -200,7 +200,7 @@ ComponentDefinitions:
                         FocusedBorderColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
                         FocusedBorderThickness: =2
                         Font: =cmp_AlphaGalleryVertical_v2.FontStyle
-                        FontWeight: =If(ThisItem.Letter =varSelectedLetter,FontWeight.Semibold,FontWeight.Lighter)
+                        FontWeight: =If(ThisItem.Letter = cmp_AlphaGalleryVertical_v2.SelectedLetter,FontWeight.Semibold,FontWeight.Lighter)
                         Height: =Parent.TemplateHeight
                         HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
                         HoverColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
@@ -311,13 +311,13 @@ ComponentDefinitions:
                       Control: Classic/Button
                       Properties:
                         BorderColor: =Self.Fill
-                        Color: =If(ThisItem.Letter = varSelectedLetter, cmp_AlphaGalleryVertical_v2.PrimaryColor,Color.Black)
+                        Color: =If(ThisItem.Letter = cmp_AlphaGalleryVertical_v2.SelectedLetter, cmp_AlphaGalleryVertical_v2.PrimaryColor,Color.Black)
                         DisabledBorderColor: =RGBA(166, 166, 166, 1)
                         Fill: |-
                           =With(
                               {BandedRowsNotSelected: !cmp_AlphaGalleryVertical_v2.UseBandedRows},
                               If(
-                                  varSelectedLetter = ThisItem.Letter,
+                                  cmp_AlphaGalleryVertical_v2.SelectedLetter = ThisItem.Letter,
                                   Parent.Fill,
                                   If(
                                       BandedRowsNotSelected,
@@ -336,7 +336,7 @@ ComponentDefinitions:
                         FocusedBorderColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
                         FocusedBorderThickness: =2
                         Font: =cmp_AlphaGalleryVertical_v2.FontStyle
-                        FontWeight: =If(ThisItem.Letter =varSelectedLetter,FontWeight.Semibold,FontWeight.Lighter)
+                        FontWeight: =If(ThisItem.Letter = cmp_AlphaGalleryVertical_v2.SelectedLetter,FontWeight.Semibold,FontWeight.Lighter)
                         Height: =Parent.TemplateHeight  - Rectangle4.Height
                         HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
                         HoverColor: =cmp_AlphaGalleryVertical_v2.PrimaryColor
@@ -369,7 +369,7 @@ ComponentDefinitions:
                         BorderThickness: =2
                         DisabledFill: =RGBA(166, 166, 166, 1)
                         DisplayMode: =DisplayMode.View
-                        Fill: =If(ThisItem.Letter= varSelectedLetter, cmp_AlphaGalleryVertical_v2.PrimaryColor,galLettersHori.Fill)
+                        Fill: =If(ThisItem.Letter = cmp_AlphaGalleryVertical_v2.SelectedLetter, cmp_AlphaGalleryVertical_v2.PrimaryColor,galLettersHori.Fill)
                         FocusedBorderThickness: =4
                         Height: =5
                         OnSelect: =Select(Parent)
