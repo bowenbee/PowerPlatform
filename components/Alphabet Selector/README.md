@@ -27,16 +27,8 @@ The table below explains the various input properties you can customize in the c
 | Font Size              | Number | Size of the font.                                                           |
 | Primary Color           | Color  | Main Color visible when selecting a letter.                                 |
 
-## Installation Instructions
-
-1. Within the Canvas App Studio, be sure the "Export and import components" feature is enabled under Settings > Updates > Retired
-2. Download the [AlphabetSelectorComponent.msapp](AlphabetSelectorComponent.msapp) to your local system.
-3. Within your Component Library or Canvas App go to Components > Import Components 
-4. Choose the Upload File option and upload the .msapp file
-5. Enjoy!
-
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
+Component YAML can't be pasted straight onto a screen. In Power Apps Studio, open **Tree view > Components**, choose **+ New component**, select it, then press **Ctrl+V** with the YAML copied. See [all components](../README.md) for more detail:
 
 - [Alphabet Picker](cmp_AlphaGalleryVertical_v2.pa.yaml)

@@ -1,0 +1,275 @@
+ComponentDefinitions:
+  cmp_Fluent2Dialog:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      Body:
+        PropertyKind: Input
+        DisplayName: Body
+        Description: A custom property
+        DataType: Text
+        Default: ="Body"
+      CloseButton:
+        PropertyKind: Input
+        DisplayName: Close Button
+        Description: A custom property
+        DataType: Boolean
+        Default: =!Self.Modal
+      DialogHeight:
+        PropertyKind: Output
+        DisplayName: Dialog Height
+        Description: A custom property
+        DataType: Number
+      DialogVisible:
+        PropertyKind: Output
+        DisplayName: Dialog Visible
+        Description: A custom property
+        DataType: Boolean
+      DialogWidth:
+        PropertyKind: Input
+        DisplayName: Dialog Width
+        Description: A custom property
+        DataType: Number
+        Default: =500
+      Header:
+        PropertyKind: Input
+        DisplayName: Header
+        Description: A custom property
+        DataType: Text
+        Default: ="Header"
+      Modal:
+        PropertyKind: Input
+        DisplayName: Modal
+        Description: A custom property
+        DataType: Boolean
+        Default: =true
+      PrimaryButton:
+        PropertyKind: Input
+        DisplayName: Primary Button
+        Description: A custom property
+        DataType: Record
+        Default: |-
+          ={ItemDisplayName: "Primary Button",ItemType: "Primary"}
+      PrimaryButtonOnSelect:
+        PropertyKind: Event
+        DisplayName: Primary Button On Select
+        Description: A custom property
+        ReturnType: None
+        Default: =false
+      SecondaryButton:
+        PropertyKind: Input
+        DisplayName: Secondary Button
+        Description: A custom property
+        DataType: Record
+        Default: |-
+          ={ItemDisplayName: "Secondary Button",ItemType: "Secondary"}
+      SecondaryButtonOnSelect:
+        PropertyKind: Event
+        DisplayName: Secondary Button On Select
+        Description: A custom property
+        ReturnType: None
+        Default: =Notify("Secondary Button was selected")
+      SetVisibility:
+        PropertyKind: Action
+        DisplayName: Set Visibility
+        Description: A custom property
+        ReturnType: None
+    Properties:
+      DialogHeight: =con_Dialog.Height + 84
+      DialogVisible: =varDialogVisible
+      Height: =If(Self.Modal, App.Height,Self.DialogHeight)
+      SetVisibility: =Set(varDialogVisible, !varDialogVisible)
+      Width: =If(Self.Modal, App.Width,Min(Self.DialogWidth,App.Width))
+    Children:
+      - htmlSecondaryButtonHeigth:
+          Control: HtmlViewer
+          Properties:
+            AutoHeight: =true
+            Color: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            HtmlText: |-
+              =$"<div style='
+              display: inline-block;
+              margin: 0px 30px;
+              position: relative;
+              transform: rotate(90deg);
+              transform-origin: top left;
+              white-space: nowrap;
+              '>{btn_Secondary.Text}</div>"
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =15
+            X: =60
+            Y: =60
+      - htmlPrimaryButtonHeight:
+          Control: HtmlViewer
+          Properties:
+            AutoHeight: =true
+            Color: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            HtmlText: |-
+              =$"<div style='
+              display: inline-block;
+              margin: 0px 30px;
+              position: relative;
+              transform: rotate(90deg);
+              transform-origin: top left;
+              white-space: nowrap;
+              '>{btn_Primary.Text}</div>"
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =15
+            X: =40
+            Y: =40
+      - con_DialogComp:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =If(Parent.Modal, RGBA(0, 0, 0, .05),RGBA(0, 0, 0, 0))
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - con_Dialog:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  DropShadow: =DropShadow.Bold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =Min(  con_Height.Y + Self.PaddingBottom ,App.Height)
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =24
+                  Width: =Min(cmp_Fluent2Dialog.DialogWidth -64,App.Width-24)
+                Children:
+                  - con_Header:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =40
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - lbl_Header:
+                            Control: Text
+                            Properties:
+                              FillPortions: =1
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              Size: =20
+                              Text: =cmp_Fluent2Dialog.Header
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Semibold
+                        - btn_Close:
+                            Control: Button
+                            Properties:
+                              Align: =Align.Center
+                              Appearance: ='ButtonCanvas.Appearance'.Subtle
+                              FontSize: =24
+                              Icon: ="Dismiss"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnSelect: =cmp_Fluent2Dialog.SetVisibility()
+                              Visible: =cmp_Fluent2Dialog.CloseButton
+                              Width: =32
+                  - lbl_Body:
+                      Control: Text
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AutoHeight: =true
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        Text: =cmp_Fluent2Dialog.Body
+                        VerticalAlign: =VerticalAlign.Middle
+                  - con_Buttons:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Max(40,btn_Secondary.Y + btn_Secondary.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        LayoutWrap: =true
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =btn_Primary.Visible || btn_Secondary.Visible
+                      Children:
+                        - btn_Primary:
+                            Control: Button
+                            Properties:
+                              Appearance: =cmp_Fluent2Dialog.PrimaryButton.ItemType
+                              Layout: ='ButtonCanvas.Layout'.TextOnly
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnSelect: =cmp_Fluent2Dialog.PrimaryButtonOnSelect();cmp_Fluent2Dialog.SetVisibility();
+                              Text: =cmp_Fluent2Dialog.PrimaryButton.ItemDisplayName
+                              Visible: =!IsBlank(cmp_Fluent2Dialog.PrimaryButton)
+                              Width: =htmlPrimaryButtonHeight.Height
+                        - btn_Secondary:
+                            Control: Button
+                            Properties:
+                              Appearance: =cmp_Fluent2Dialog.SecondaryButton.ItemType
+                              Layout: ='ButtonCanvas.Layout'.TextOnly
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnSelect: =cmp_Fluent2Dialog.SecondaryButtonOnSelect();cmp_Fluent2Dialog.SetVisibility();
+                              Text: =cmp_Fluent2Dialog.SecondaryButton.ItemDisplayName
+                              Visible: =!IsBlank(cmp_Fluent2Dialog.SecondaryButton)
+                              Width: =htmlSecondaryButtonHeigth.Height
+                  - con_Height:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        X: =40
+                        Y: =40

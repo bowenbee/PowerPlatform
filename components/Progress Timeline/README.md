@@ -14,7 +14,7 @@ An example with an ordering process timeline
 
 ## Custom Input Properties
 
-These are the properties of the copy-paste YAML versions (`cmp_HorizontalProgressTimeline_Modern` and `cmp_VerticalProgressTimeline_Modern`). The older `.msapp` download has a different set (Active Stage Number, Finished Image, Output Stage, OnNextStage and OnPriorStage); if you use it, follow the notes from the blog post instead.
+These are the properties of the copy-paste YAML versions (`cmp_HorizontalProgressTimeline_Modern` and `cmp_VerticalProgressTimeline_Modern`).
 
 | Property             | Type    | Description                                              |
 |----------------------|---------|----------------------------------------------------------|
@@ -95,7 +95,7 @@ Set(
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
+Component YAML can't be pasted straight onto a screen. In Power Apps Studio, open **Tree view > Components**, choose **+ New component**, select it, then press **Ctrl+V** with the YAML copied. See [all components](../README.md) for more detail:
 
 - [Horizontal Progress Timeline](cmp_HorizontalProgressTimeline_Modern.pa.yaml)
 - [Vertical Progress Timeline](cmp_VerticalProgressTimeline_Modern.pa.yaml)

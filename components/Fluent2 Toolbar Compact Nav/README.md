@@ -22,6 +22,6 @@ Each screen has its own copy of the pane, so a click on one screen isn't seen by
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
+Component YAML can't be pasted straight onto a screen. In Power Apps Studio, open **Tree view > Components**, choose **+ New component**, select it, then press **Ctrl+V** with the YAML copied. See [all components](../README.md) for more detail:
 
 - [Fluent 2 Nav Pane](Fluent2NavPane.pa.yaml)

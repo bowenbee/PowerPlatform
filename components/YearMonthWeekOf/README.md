@@ -30,6 +30,6 @@ The outputs of the component generate a Table of dates within the Week of range 
 
 ## Copy-Paste YAML
 
-Prefer not to import a file? The latest version of this component is also in this folder as copy-paste YAML (see [all components](../README.md)). Add a new component in Tree view > Components, select it, then paste:
+Component YAML can't be pasted straight onto a screen. In Power Apps Studio, open **Tree view > Components**, choose **+ New component**, select it, then press **Ctrl+V** with the YAML copied. See [all components](../README.md) for more detail:
 
 - [Year, Month, Week Picker](cmp_Date_Year_Month_WeekOf.pa.yaml)
