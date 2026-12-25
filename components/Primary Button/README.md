@@ -6,6 +6,10 @@ Gradient primary button with light/dark mode, configurable text, colors, corner 
 
 **Usage:** Handle clicks with the OnSelect event.
 
+**Icon only:** when the button is narrower than **Icon Visible Width**, only the icon shows. The text is hidden but still read by screen readers.
+
+**Updating from an older version:** buttons you added before this version keep their old formulas for **Left Color Hex**, **Right Color Hex** and **HTML Value**, which can show the button in grey or ignore dark mode. Reset those properties, or add the button again.
+
 ## Add it to your app
 
 **YAML:** [`cmp_Button_Primary.pa.yaml`](cmp_Button_Primary.pa.yaml)

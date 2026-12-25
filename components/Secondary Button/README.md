@@ -6,6 +6,10 @@ Secondary button with a transparent center and a gradient outline ring. Light/da
 
 **Usage:** Handle clicks with the OnSelect event.
 
+**Icon only:** when the button is narrower than **Icon Visible Width**, only the icon shows. The text is hidden but still read by screen readers.
+
+**Updating from an older version:** buttons you added before this version keep their old formulas for **HTML Value**, which can show the button in grey or ignore dark mode. Reset those properties, or add the button again.
+
 ## Add it to your app
 
 **YAML:** [`cmp_Button_Secondary.pa.yaml`](cmp_Button_Secondary.pa.yaml)
