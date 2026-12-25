@@ -154,7 +154,7 @@ ComponentDefinitions:
       WeekCounter:
         PropertyKind: Input
         DisplayName: WeekCounter
-        Description: A custom property
+        Description: Optional. Starting offset from the current week in days, rounded to whole weeks. The arrows and dropdown work without it; Reset goes back to the week it points to
         RaiseOnReset: true
         DataType: Number
         Default: =0
@@ -167,7 +167,10 @@ ComponentDefinitions:
     Properties:
       DateOutput: =drp_WeekOf_Select_1.Selected
       Height: =90
-      OnReset: =Reset(drp_WeekOf_Select_1)
+      OnReset: |-
+        =// Go back to DefaultWeekOf (today's week plus WeekCounter)
+        Set(varClassicWeekOf, Blank());
+        Reset(drp_WeekOf_Select_1)
       Width: =320
     Children:
       - grp_WeekOf_Container_1:
@@ -250,7 +253,11 @@ ComponentDefinitions:
                         LayoutMaxHeight: =
                         LayoutMaxWidth: =
                         LayoutMinHeight: =0
-                        OnSelect: =cmp_DateWeekOf_Classic.ResetOnSelect();
+                        OnSelect: |-
+                          =// Go back to DefaultWeekOf, then let the app react
+                          Set(varClassicWeekOf, Blank());
+                          Reset(drp_WeekOf_Select_1);
+                          cmp_DateWeekOf_Classic.ResetOnSelect();
                         PressedBorderColor: =ColorFade(RGBA(105, 121, 126, 1), -50%)
                         PressedColor: =ColorFade(Self.HoverColor,-20%)
                         PressedFill: =Color.Transparent
@@ -302,7 +309,10 @@ ComponentDefinitions:
                         Icon: =Icon.ChevronLeft
                         LayoutMaxHeight: =
                         LayoutMaxWidth: =
-                        OnSelect: =cmp_DateWeekOf_Classic.PreviousOnSelect();
+                        OnSelect: |-
+                          =// Step back one week from the week shown, then let the app react
+                          Set(varClassicWeekOf, DateAdd(Coalesce(varClassicWeekOf, cmp_DateWeekOf_Classic.DefaultWeekOf), -7, TimeUnit.Days));
+                          cmp_DateWeekOf_Classic.PreviousOnSelect();
                         PaddingBottom: =5
                         PaddingLeft: =5
                         PaddingRight: =5
@@ -327,10 +337,11 @@ ComponentDefinitions:
                         ChevronHoverFill: =RGBA(33, 33, 33, 1)
                         Color: =cmp_DateWeekOf_Classic.Theme.Colors.FontColor
                         Default: |-
-                          =LookUp(
-                              cmp_DateWeekOf_Classic.DateTable,
-                              WeekStart = cmp_DateWeekOf_Classic.DefaultWeekOf
-                          ).Title
+                          =// Title of the week shown: the one picked with the arrows or dropdown, else DefaultWeekOf
+                          With(
+                              {eff: Coalesce(varClassicWeekOf, cmp_DateWeekOf_Classic.DefaultWeekOf)},
+                              Text(eff, Coalesce(cmp_DateWeekOf_Classic.DateFormat, "m/dd/yyyy")) & " - " & Text(DateAdd(eff, 6, TimeUnit.Days), Coalesce(cmp_DateWeekOf_Classic.DateFormat, "m/dd/yyyy"))
+                          )
                         DisabledBorderColor: =RGBA(0, 0, 0, 0)
                         FillPortions: =1
                         Font: =cmp_DateWeekOf_Classic.Theme.Font
@@ -338,12 +349,47 @@ ComponentDefinitions:
                         HoverBorderColor: =ColorFade(RGBA(105, 121, 126, 1), -30%)
                         HoverColor: =cmp_DateWeekOf_Classic.Theme.Colors.DropdownHoverColor
                         HoverFill: =RGBA(212, 212, 212, 1)
-                        Items: =cmp_DateWeekOf_Classic.DateTable
+                        Items: |-
+                          =// DateTable if it holds the week shown; otherwise the weeks of that week's year, so the arrows can cross into another year
+                          With(
+                              {eff: Coalesce(varClassicWeekOf, cmp_DateWeekOf_Classic.DefaultWeekOf)},
+                              If(
+                                  !IsBlank(LookUp(cmp_DateWeekOf_Classic.DateTable, WeekStart = eff)),
+                                  cmp_DateWeekOf_Classic.DateTable,
+                                  With(
+                                      {yearStart: Date(Year(eff), 1, 1)},
+                                      With(
+                                          {yearAnchor: DateAdd(yearStart, -(Weekday(yearStart, cmp_DateWeekOf_Classic.WeekStart) - 1), TimeUnit.Days)},
+                                        ForAll(
+                                            Sequence(53),
+                                            With(
+                                                {
+                                                    wkStart: DateAdd(yearAnchor, (Value - 1) * 7, TimeUnit.Days),
+                                                    wkEnd: DateAdd(yearAnchor, (Value * 7) - 1, TimeUnit.Days)
+                                                },
+                                                {
+                                                    ID: Value,
+                                                    Year: Year(wkStart),
+                                                    WeekStart: wkStart,
+                                                    WeekEnd: wkEnd,
+                                                    ISOWeekNum: ISOWeekNum(wkStart),
+                                                    MonthNum: Month(wkStart),
+                                                    Title: Text(wkStart, Coalesce(cmp_DateWeekOf_Classic.DateFormat, "m/dd/yyyy")) & " - " & Text(wkEnd, Coalesce(cmp_DateWeekOf_Classic.DateFormat, "m/dd/yyyy"))
+                                                }
+                                            )
+                                        )
+                                      )
+                                  )
+                              )
+                          )
                         Items.Value: =Title
                         LayoutMaxHeight: =
                         LayoutMaxWidth: =
                         LayoutMinWidth: =0
-                        OnChange: =cmp_DateWeekOf_Classic.DropdownOnChange();
+                        OnChange: |-
+                          =// Remember the picked week so the arrows step from it, then let the app react
+                          Set(varClassicWeekOf, Self.Selected.WeekStart);
+                          cmp_DateWeekOf_Classic.DropdownOnChange();
                         PaddingBottom: =5
                         PaddingLeft: =12
                         PaddingRight: =5
@@ -364,7 +410,10 @@ ComponentDefinitions:
                         DisabledBorderColor: =RGBA(0, 0, 0, 0)
                         Height: =32
                         Icon: =Icon.ChevronRight
-                        OnSelect: =cmp_DateWeekOf_Classic.NextOnSelect();
+                        OnSelect: |-
+                          =// Step forward one week from the week shown, then let the app react
+                          Set(varClassicWeekOf, DateAdd(Coalesce(varClassicWeekOf, cmp_DateWeekOf_Classic.DefaultWeekOf), 7, TimeUnit.Days));
+                          cmp_DateWeekOf_Classic.NextOnSelect();
                         PaddingBottom: =5
                         PaddingLeft: =5
                         PaddingRight: =5

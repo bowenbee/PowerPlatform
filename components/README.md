@@ -102,7 +102,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <a href="WeekOfSelector/"><img src="WeekOfSelector/assets/cmp_DateWeekOf_Classic_card.png" alt="Screenshot of the Week Of Picker - Classic component" width="100%"></a>
       <h3><a href="WeekOfSelector/">Week Of Picker - Classic</a></h3>
       <p>Week-of picker built from classic controls: previous and next arrows, a week dropdown and a Reset link. Outputs the selected week as a record.</p>
-      <p><sub><strong>Usage:</strong> Read DateOutput (WeekStart, WeekEnd, Title and more). Handle PreviousOnSelect, NextOnSelect and ResetOnSelect to move WeekCounter; set WeekStart, DateFormat and Theme to suit. For modern styling use Week Of Picker - Modern.</sub></p>
+      <p><sub><strong>Usage:</strong> Read DateOutput (WeekStart, WeekEnd, Title and more). The arrows, dropdown and Reset work on their own; WeekCounter optionally sets the starting week, in days. Set WeekStart, DateFormat and Theme to suit. For modern styling use Week Of Picker - Modern.</sub></p>
       <p><a href="WeekOfSelector/cmp_DateWeekOf_Classic.pa.yaml"><strong>YAML</strong></a> · <a href="WeekOfSelector/">Paste steps</a> · <a href="WeekOfSelector/"><code>.msapp</code> download</a></p>
     </td>
   </tr>
