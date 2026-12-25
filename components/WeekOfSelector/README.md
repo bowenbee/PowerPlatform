@@ -8,13 +8,13 @@ Two downloadable versions are included:
 - **Classic controls**  
 - **Modern controls** (recommended for improved theming and styling)
 
-Both versions have the same functionality—the difference is purely visual.
+Both show a week dropdown with previous and next arrows and keep track of the selected week themselves. Their property and output names differ; see [Week Of Picker - Classic](#week-of-picker---classic) below.
 
 ![Preview](assets/weekselector_preview.png)
 
 ---
 
-## Component Custom Property Details
+## Week Of Picker - Modern
 
 1. **Date Format**  
    Customize the date output using the **Date Format Text** parameter.  
@@ -40,6 +40,18 @@ Both versions have the same functionality—the difference is purely visual.
 ![Image1](assets/weekselector1.png)
 
 ![Image2](assets/weekselector2.png)
+
+## Week Of Picker - Classic
+
+The arrows, the week dropdown and the Reset link work on their own, the same as the modern version. The arrows can move into the next or previous year.
+
+- **WeekCounter** (optional) sets the starting week as an offset from the current week **in days**, rounded to whole weeks. For example, `7` starts on next week. Reset goes back to that week.
+- **WeekStart** is a number, such as `StartOfWeek.Monday`.
+- **DateFormat** works as above. There is no **ShowHeader**.
+- The output is `.DateOutput` (not `.DateOutputs`), with `Title`, `ISOWeekNum` (not `ISOWeekNumber`), `WeekStart`, `WeekEnd`, `Year`, `MonthNum` and `ID`.
+- **NextOnSelect**, **PreviousOnSelect**, **ResetOnSelect** and **DropdownOnChange** run after the component has moved the week, if your app needs to react.
+
+Apps built for older versions moved WeekCounter in those events. That still works: once the arrows or dropdown are used, the component follows its own week, so the week doesn't move twice.
 
 ---
 
