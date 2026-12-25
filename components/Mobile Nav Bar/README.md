@@ -4,7 +4,7 @@
 
 Floating pill-shaped bottom navigation bar for mobile layouts, with SVG icons, an active indicator and a SelectedItem output.
 
-**Usage:** Set NavItems (ID, Title, IconSvg inner markup) and handle taps with OnItemSelect.
+**Usage:** Set NavItems (ID, Title, IconSvg inner markup) and handle taps with OnItemSelect. Each screen has its own copy of the bar, so on each screen set DefaultSelectedID to the ID of that screen's item. Otherwise the highlight goes back to item 1 after you navigate.
 
 ## Add it to your app
 

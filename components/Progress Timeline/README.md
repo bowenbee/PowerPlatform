@@ -2,7 +2,7 @@
 
 This component, created using **Power Fx**, was inspired by the **Business Process Flow Progress Stage Control** found in model driven apps.  
 This canvas app component allows users to step through various stages, moving the timeline forward or backward.  
-The component uses SVGs to indicate when a step is **Not Started**, **Active**, or **Completed** or **Finished** in the case of the last stage. Practical use-cases can be for multi step forms and more complex data entry processes where items may sit at a certain stage for a period of time.
+The component uses SVGs to indicate when a step is **Not Started**, **Active** or **Completed**. Practical use-cases can be for multi step forms and more complex data entry processes where items may sit at a certain stage for a period of time.
 
 I originally blogged about this component [here](https://powerrightsolutions.com/creating-a-process-bar-component-in-canvas-apps).
 
@@ -14,86 +14,74 @@ An example with an ordering process timeline
 
 ## Custom Input Properties
 
+These are the properties of the copy-paste YAML versions (`cmp_HorizontalProgressTimeline_Modern` and `cmp_VerticalProgressTimeline_Modern`). The older `.msapp` download has a different set (Active Stage Number, Finished Image, Output Stage, OnNextStage and OnPriorStage); if you use it, follow the notes from the blog post instead.
+
 | Property             | Type    | Description                                              |
 |----------------------|---------|----------------------------------------------------------|
-| Table Data           | Table   | A table/collection representing the flow bar step navigation items. |
-| Active Step Image    | Image   | SVG image used for the *active* step.                   |
-| In Progress Image    | Image   | SVG image used for a step that is *in progress*.       |
-| Complete Image       | Image   | SVG image used for a *completed* step.                 |
-| Active Step          | Number  | The current active step.                                |
-| Finished Image       | Image   | SVG image used for a *finished* step.                  |
-| ColorTheme           | Record  | Contains hex colors for the primary color and gray.     |
-| Font Size            | Number  | Font size used for the step labels.                     |
-| Active Stage Number  | Number  | The number of the active stage.                         |
-| Output Stage         | Record  | The record of the currently selected stage.            |
+| Table Data           | Table   | The stages to show. Each row needs `Stage` (number), `Title` (text) and `IsComplete` (true/false). |
+| Active Stage         | Record  | The row from Table Data for the current stage, for example `LookUp(colStages, Stage = varCurrentStage)`. |
+| Active Step Image    | Image   | SVG image used for the *active* stage.                  |
+| Complete Image       | Image   | SVG image used for a *completed* stage.                 |
+| In Progress Image    | Image   | SVG image used for a stage that hasn't started yet.     |
+| Color Theme          | Record  | Hex colors as text: `{Primary: "#115EA3", Gray: "#444444"}`. |
+| Font Size            | Number  | Font size of the stage titles. Horizontal timeline only. |
+| Sort Descending      | Boolean | Shows the last stage at the top. Vertical timeline only. |
+
+The YAML versions have no events or outputs. Move between stages with your own buttons, as below.
 
 # How to Use
 
-## 1. Create the Table Data Collection and Active Stage Variable on your OnStart app code
+## 1. Create the stages and the current stage variable
 
-Provided below is a sample collection to use.
+Add this to App.OnStart or the screen's OnVisible:
 
 ```powerfx
 ClearCollect(
     colStages,
     Table(
-        {
-            Stage: 1,
-            Title: "Paid"
-        },
-        {
-            Stage: 2,
-            Title: "Processed"
-        },
-        {
-            Stage: 3,
-            Title: "Shipped"
-        },
-        {
-            Stage: 4,
-            Title: "Out for Delivery"
-        },
-        {
-            Stage: 5,
-            Title: "Delivered"
-        }
+        {Stage: 1, Title: "Paid"},
+        {Stage: 2, Title: "Processed"},
+        {Stage: 3, Title: "Shipped"},
+        {Stage: 4, Title: "Out for Delivery"},
+        {Stage: 5, Title: "Delivered"}
     )
 );
-Set(
-    varCurrentStage,
-    1
-)
+Set(varCurrentStage, 1)
 ```
 
----
+## 2. Add the component
 
-## 2. Import the Component
+Paste the YAML as a new component (see [Copy-Paste YAML](#copy-paste-yaml) below), then add it to a screen.
 
-Under Tree view, Go to Components > Import Components, and the upload the msapp file
+## 3. Set the custom properties
 
-## 3. Set the Following Custom Properties
-
-- **Table Data** → `colStages`  
-- **Active Stage Number** → `varCurrentStage`
-
----
-
-## 4. Set the OnNextStage and OnPriorStage Events Properties
-
-Locate the "OnNextStage" Property and set to the following:
+- **Table Data**, marking every stage before the current one as complete:
 
 ```powerfx
+AddColumns(colStages, IsComplete, Stage < varCurrentStage)
+```
 
+- **Active Stage**:
+
+```powerfx
+LookUp(colStages, Stage = varCurrentStage)
+```
+
+## 4. Add Next and Previous buttons
+
+Next button OnSelect:
+
+```powerfx
 Set(
     varCurrentStage,
     Min(
         varCurrentStage + 1,
-        CountRows(Self.TableData)
+        CountRows(colStages)
     )
 )
 ```
 
-Do the same with the "OnPriorStage"
+Previous button OnSelect:
 
 ```powerfx
 Set(

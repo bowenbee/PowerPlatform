@@ -18,7 +18,7 @@ ComponentDefinitions:
       DefaultSelectedID:
         PropertyKind: Input
         DisplayName: Default Selected ID
-        Description: ID of the item selected on load and after a reset
+        Description: ID of the item selected on load and after a reset. Each screen has its own copy of the bar, so set this to the ID of that screen's item
         RaiseOnReset: true
         DataType: Number
         Default: =1

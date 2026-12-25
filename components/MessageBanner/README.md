@@ -13,8 +13,8 @@ Can be set to one of the following values based on the **ID** in the *Items* tab
 
 - **1** = Warning  
 - **2** = Error  
-- **3** = Info  
-- **4** = Success  
+- **3** = Success  
+- **4** = Info  
 
 **Show Icon**  
 Controls whether the SVG icon is displayed.  

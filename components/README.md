@@ -58,7 +58,7 @@ Component YAML can't be pasted straight onto a screen. Add it as a new component
       <a href="Mobile%20Nav%20Bar/"><img src="Mobile%20Nav%20Bar/assets/cmp_MobileNavBar_card.png" alt="Screenshot of the Mobile Navigation Bar component" width="100%"></a>
       <h3><a href="Mobile%20Nav%20Bar/">Mobile Navigation Bar</a></h3>
       <p>Floating pill-shaped bottom navigation bar for mobile layouts, with SVG icons, an active indicator and a SelectedItem output.</p>
-      <p><sub><strong>Usage:</strong> Set NavItems (ID, Title, IconSvg inner markup) and handle taps with OnItemSelect.</sub></p>
+      <p><sub><strong>Usage:</strong> Set NavItems (ID, Title, IconSvg inner markup) and handle taps with OnItemSelect. On each screen, set DefaultSelectedID to that screen's item.</sub></p>
       <p><a href="Mobile%20Nav%20Bar/cmp_MobileNavBar.pa.yaml"><strong>YAML</strong></a> · <a href="Mobile%20Nav%20Bar/">Paste steps</a></p>
     </td>
     <td width="50%" valign="top">
